@@ -11,3 +11,28 @@ body {
     color: var(--teks);
     font-family: Arial, sans-serif;
 }
+
+.stat-card small,
+.activity-card small {
+    color: var(--teks secondary);
+    font-size: 13px;
+}
+
+.activity-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0,04);
+}
+
+.activity-card h5 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.activity-card p {
+    color: var(--teks-secondary);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
