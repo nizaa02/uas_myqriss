@@ -8,42 +8,51 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand fw-bold" href="#">
-                <span style="color: #318BCB;">My</span>qriss</a>
-            <div class="ms-auto">
-                <span class="text-secondary">Sistem Keuangan UMKM</span>
-            </div>
+    <header class="topbar">
+        <div class="brand">
+            <i class="bi bi-qr-code"></i>
+            <span>Myqriss</span>
         </div>
-    </nav>
-    <div class="container-fluid">
-        <div class="row">
-            <aside class="col-md-2 bg-white min-vh-100 shadow-sm p-3">
-                <h6 class="text-secondary mb-3">MENU UTAMA</h6>
+        <div class="user-label">Sistem Keuangan UMKM</div>
+    </header>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h6 class="sidebar-heading">MENU UTAMA</h6>
 
-                <ul class="nav flex-column gap-2">
-                    <li class="nav-item">
-                        <a href="#" class="nav-link active">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link text-dark">Bisnis Saya</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link text-dark">Transaksi</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link text-dark">Modal</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#" class="nav-link text-dark">Laporan</a>
-                    </li>
-                </ul>
-            </aside>
-            <main class="col-md-10 p-4">
-                @yield('content')
-            </main>
-        </div>
+            <nav class="sidebar-menu">
+                <a href="{{ url('/') }}" class="menu-link active">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-link">
+                    <i class="bi bi-shop"></i>
+                    <span>Bisnis Saya</span>
+                </a>
+                <a href="#" class="menu-link">
+                    <i class="bi bi-receipt"></i>
+                    <span>Transaksi</span>
+                </a>
+                <a href="#" class="menu-link">
+                    <i class="bi bi-wallet2"></i>
+                    <span>Modal</span>
+                </a>
+                <a href="#" class="menu-link">
+                    <i class="bi bi-bar-chart"></i>
+                    <span>Laporan</span>
+                </a>
+            </nav>
+            <div class="sidebar-divider"></div>
+            <h6 class="sidebar-heading settings-heading">PENGATURAN</h6>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-link">
+                    <i class="bi bi-gear"></i>
+                    <span>Pengaturan Akun</span>
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            @yield('content')
+        </main>
     </div>
 </body>
 </html>
