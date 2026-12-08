@@ -20,11 +20,13 @@
             <h6 class="sidebar-heading">MENU UTAMA</h6>
 
             <nav class="sidebar-menu">
-                <a href="{{ url('/') }}" class="menu-link active">
+                <a href="{{ route('dashboard') }}"
+                    class="menu-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
                     <i class="bi bi-grid"></i>
                     <span>Dashboard</span>
                 </a>
-                <a href="#" class="menu-link">
+                <a href="{{ route('business.index') }}"
+                    class="menu-link {{ request()->routeIs('business.*') ? 'active' : '' }}">
                     <i class="bi bi-shop"></i>
                     <span>Bisnis Saya</span>
                 </a>
