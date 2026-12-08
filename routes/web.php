@@ -9,3 +9,6 @@ Route::get('/', function () {
 
 Route::get('/bisnis-saya', [BusinessController::class, 'index'])
 ->name('business.index');
+
+Route::post('/bisnis-saya', [BusinessController::class, 'store'])
+    ->name('business.store');
