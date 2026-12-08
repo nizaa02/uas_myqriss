@@ -23,8 +23,30 @@ class BusinessController extends Controller
 
         Business::create($validated);
 
-        return redirect()
-            ->route('business.index')
+        return redirect()->route('business.index')
             ->with('success', 'Usaha berhasil ditambahkan!');
+    }
+    public function edit(Business $business)
+    {
+        return view('business.edit', compact('business'));
+    }
+    public function update(Request $request, Business $business)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'address' => 'nullable|string',
+            'description' => 'nullable|string',
+        ]);
+        $business->update($validated);
+        return redirect()->route('business.index')
+            ->with('success', 'Usaha berhasil diperbarui!');
+    }
+    public function destroy(Business $business)
+    {
+        $business->delete();
+
+        return redirect()->route('business.index')
+            ->with('success', 'Usaha berhasil dihapus!');
     }
 }
