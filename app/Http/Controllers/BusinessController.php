@@ -2,12 +2,29 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Business;
 use Illuminate\Http\Request;
 
 class BusinessController extends Controller
 {
     public function index()
     {
-        return view('business.index');
+        $businesses = Business::latest()->get();
+        return view('business.index', compact('businesses'));
+    }
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'category' => 'required|string|max:255',
+            'address' => 'nullable|string',
+            'description' => 'nullable|string',
+        ]);
+
+        Business::create($validated);
+
+        return redirect()
+            ->route('business.index')
+            ->with('success', 'Usaha berhasil ditambahkan!');
     }
 }
