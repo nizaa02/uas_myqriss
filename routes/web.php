@@ -11,4 +11,13 @@ Route::get('/bisnis-saya', [BusinessController::class, 'index'])
 ->name('business.index');
 
 Route::post('/bisnis-saya', [BusinessController::class, 'store'])
-    ->name('business.store');
+->name('business.store');
+
+Route::get('/bisnis-saya/{business}/edit', [BusinessController::class, 'edit'])
+->name('business.edit');
+
+Route::put('/bisnis-saya/{business}', [BusinessController::class, 'update'])
+->name('business.update');
+
+Route::delete('/bisnis-saya/{business}', [BusinessController::class, 'destroy'])
+->name('business.destroy');
