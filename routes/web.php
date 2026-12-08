@@ -7,5 +7,5 @@ Route::get('/', function () {
     return view('dashboard.index');
 })->name('dashboard');
 
-Route::get('/bisnis-saya', [BusinessController::calss, 'index'])
+Route::get('/bisnis-saya', [BusinessController::class, 'index'])
 ->name('business.index');
