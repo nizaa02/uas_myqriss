@@ -69,6 +69,26 @@
             <p><strong>Kategori:</strong> {{ $business->category }}</p>
             <p><strong>Alamat:</strong> {{ $business->address ?? '-' }}</p>
             <p><strong>Deskripsi:</strong> {{ $business->description ?? '-' }}</p>
+
+            <div class="mt-3 d-flex gap-2">
+                <a href="{{ route('business.edit', $business->id) }}"
+                    class="btn btn-warning btn-sm">
+                    <i class="bi bi-pencil-square"></i>
+                    Edit
+                </a>
+
+                <form action="{{ route('business.destroy', $business->id) }}"
+                    method="POST"
+                    onsubmit="return confirm('Yakin ingin menghapus usaha ini?')">
+                    @csrf 
+                    @method('DELETE')
+
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        <i class="bi bi-trash"></i>
+                        Hapus
+                    </button>
+                </form>
+            </div>
         </div>
     @empty
         <p>Belum ada usaha yang terdaftar.</p>
