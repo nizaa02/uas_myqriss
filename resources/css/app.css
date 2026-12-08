@@ -176,3 +176,18 @@ body {
         padding: 18px;
     }
 }
+
+.stat-icon {
+    color: var(--biru-utama);
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.stat-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0, 08);
+}
