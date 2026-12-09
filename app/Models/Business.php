@@ -12,4 +12,9 @@ class Business extends Model
         'address',
         'description',
     ];
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }
