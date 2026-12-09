@@ -28,3 +28,6 @@ Route::get('/bisnis-saya/{business}', [BusinessController::class, 'show'])
 
 Route::get('/transactions', [TransactionController::class, 'index'])
 ->name('transactions.index');
+
+Route::get('/transaction/create', [TransactionController::class, 'create'])
+->name('transaction.create');
