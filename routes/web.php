@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\QrisController;
 
 Route::get('/', function () {
     return view('dashboard.index');
@@ -31,3 +32,9 @@ Route::get('/transactions', [TransactionController::class, 'index'])
 
 Route::get('/transactions/create', [TransactionController::class, 'create'])
 ->name('transactions.create');
+
+Route::get('/qris', [QrisController::class, 'index'])
+->name('qris.index');
+
+Route::get('/qris', [QrisController::class, 'store'])
+->name('qris.store');
