@@ -30,8 +30,8 @@
                     <i class="bi bi-shop"></i>
                     <span>Bisnis Saya</span>
                 </a>
-                <a href="#" class="menu-link">
-                    <i class="bi bi-receipt"></i>
+                <a href="{{ route('transactions.index') }}" class="nav-link">
+                    <i class="bi bi-arrow-left-right"></i>
                     <span>Transaksi</span>
                 </a>
                 <a href="#" class="menu-link">
