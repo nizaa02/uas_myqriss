@@ -30,6 +30,11 @@
                     <i class="bi bi-shop"></i>
                     <span>Bisnis Saya</span>
                 </a>
+
+                <a href="{{ route('qris.index') }}">
+                    <i class="bi bi-qr-code"></i>
+                    QRISS
+                </a>
                 <a href="{{ route('transactions.index') }}" class="nav-link">
                     <i class="bi bi-arrow-left-right"></i>
                     <span>Transaksi</span>
