@@ -71,6 +71,10 @@
             <p><strong>Deskripsi:</strong> {{ $business->description ?? '-' }}</p>
 
             <div class="mt-3 d-flex gap-2">
+                <a href="{{ route('business.show', $business->id) }}"
+                    class="btn btn-info btn-sm">
+                        Detail
+                </a>
                 <a href="{{ route('business.edit', $business->id) }}"
                     class="btn btn-warning btn-sm">
                     <i class="bi bi-pencil-square"></i>
