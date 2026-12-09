@@ -11,4 +11,9 @@ class TransactionController extends Controller
         $transactions = Transaction::with('business')->get();
         return view('transactions.index', compact('transactions'));
     }
+
+    public function create()
+    {
+        return view('transactions.create');
+    }
 }
