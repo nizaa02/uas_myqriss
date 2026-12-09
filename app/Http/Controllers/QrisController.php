@@ -12,7 +12,10 @@ class QrisController extends Controller
     public function index()
     {
         $business = Business::with('qris')->get();
-        return view('qris.index', compact('businesses'));
+
+        return view('qris.index', [
+            'businesses' => $business
+        ]);
     }
 
     public function store(Request $request)
@@ -24,6 +27,8 @@ class QrisController extends Controller
         ]);
 
         $business = Business::findOrFail($request->business_id);
+
+        $oldQris =  $business->qris;
 
         $path = $request->file('qris_image')
         ->store('qris', 'public');
@@ -37,8 +42,13 @@ class QrisController extends Controller
             ]
         );
 
+        if ($oldQris && $oldQris->qris_image !== $path) {
+            Storage::disk('public')->delete($oldQris->qris_image);
+        }
+
         return redirect()
         ->route('qris.index')
-        ->with('success', 'QRIS berhasil disimpan!');
+        ->with('success', 'QRISS berhasil disimpan!');
     }
+    
 }
