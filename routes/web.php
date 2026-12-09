@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\TransactionController;
 
 Route::get('/', function () {
     return view('dashboard.index');
@@ -24,3 +25,6 @@ Route::delete('/bisnis-saya/{business}', [BusinessController::class, 'destroy'])
 
 Route::get('/bisnis-saya/{business}', [BusinessController::class, 'show'])
 ->name('business.show');
+
+Route::get('/transactions', [TransactionController::class, 'index'])
+->name('transactions.index');
