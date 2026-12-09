@@ -49,4 +49,8 @@ class BusinessController extends Controller
         return redirect()->route('business.index')
             ->with('success', 'Usaha berhasil dihapus!');
     }
+    public function show(Business $business)
+    {
+        return view('business.show', compact('business'));
+    }
 }

@@ -21,3 +21,6 @@ Route::put('/bisnis-saya/{business}', [BusinessController::class, 'update'])
 
 Route::delete('/bisnis-saya/{business}', [BusinessController::class, 'destroy'])
 ->name('business.destroy');
+
+Route::get('/bisnis-saya/{business}', [BusinessController::class, 'show'])
+->name('business.show');
