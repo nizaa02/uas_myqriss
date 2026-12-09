@@ -36,7 +36,8 @@
             <small>Riwayat transaksi usaha kamu.</small>
         </div>
 
-        <a href="#" class="btn btn-primay">
+        <a href="{{ route('transactions.create') }}" 
+            class="btn btn-primay">
             <i class="bi bi-plus-circle"></i>
             Tambah Transaksi
         </a>
