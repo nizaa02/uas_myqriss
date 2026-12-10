@@ -16,7 +16,7 @@ return new class extends Migration
             ->cascadeOnDelete();
 
             $table->string('qris_name');
-            $table->string('gris_image');
+            $table->string('qris_image');
             $table->string('provider')->nullable();
             $table->string('merchant_id')->nullable();
             $table->boolean('is_active')->default(true);

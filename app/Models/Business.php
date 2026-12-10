@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;   
+
 class Business extends Model
 {
     protected $fillable = [
@@ -14,12 +15,12 @@ class Business extends Model
         'description',
     ];
 
-    public function transactions(): HasMany
+    public function transactions()
     {
         return $this->hasMany(Transaction::class);
     }
 
-    public function qris(): HasOne
+    public function qris()
     {
         return $this->hasOne(BusinessQris::class);
     }

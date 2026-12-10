@@ -59,7 +59,7 @@
                         required>
             </div>
 
-            <button type="sumbit" class="btn btn-primary">
+            <button type="submit" class="btn btn-primary">
                 Simpan QRISS
             </button>
         </form>
@@ -80,11 +80,11 @@
 
                     <p>{{ $business->qris->qris_name }}</p>
 
-                    <img
-                        src="{{ asset('storage/' . $business->qris->qris_image) }}"
-                        alt="QRISS"
-                        style="width:200px; max-width:100%;"
-                    >
+                    <img src="{{ asset('storage/' . $business->qris->qris_image) }}"
+                            alt="QRISS"
+                            width="200"
+                            class="img-fluid"
+                            style="max-width: 200px;">
 
                 @else
                     <p class="text-muted">
