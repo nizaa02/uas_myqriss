@@ -99,11 +99,10 @@
                         Edit QRISS
                     </a>
 
-                    <a href="{{ route('qris.print', $business->qris->id) }}"
-                        target="_blank"
+                    <a href="{{ route('qris.download', $business->qris->id) }}"
                         class="btn btn-sm btn-success mt-2">
-                        <i class="bi bi-printer"></i>
-                        Cetak QRISS
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        Unduh PDF QRISS
                     </a>
 
                 @else

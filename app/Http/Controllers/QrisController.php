@@ -85,10 +85,22 @@ class QrisController extends Controller
     {
         $qris->load('business');
 
-        $pdf = Pdf::loadView('qris.print', compact('qris'))
+        $imagePath = Storage::disk('public')->path($qris->qris_image);
+
+        if (!file_exists($imagePath)) {
+            return redirect()
+                ->route('qris.index')
+                ->with('error', 'File gambar QRISS tidak ditemukan!');
+        }
+
+        $imageData = base64_encode(file_get_contents($imagePath));
+        $mimeType = mime_content_type($imagePath);
+        $image = 'data:' . $mimeType . ';base64,' . $imageData;
+
+        $pdf = Pdf::loadView('qris.print', compact('qris', 'image'))
             ->setPaper('a5', 'portrait');
         
         $fileName = 'QRIS-' . $qris->business->name . '.pdf';
-        return view('qris.print', compact('qris'));
+        return $pdf->download($fileName);
     }
 }
