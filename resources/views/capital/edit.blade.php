@@ -60,7 +60,8 @@
             <div class="mb-3">
                 <label>Keterangan</label>
                 <textarea name="description"
-                    class="form-control">{{ $capital->description }}</textarea>
+                    class="form-control"
+                    maxlength="1000">{{ $capital->description }}</textarea>
             </div>
 
             <button type="submit" class="btn btn-primary">

@@ -35,7 +35,14 @@ class CapitalController extends Controller
             'capital_name' => 'required|string|max:255',
             'amount' => 'required|numeric|min:1',
             'capital_date' => 'required|date',
-            'description' => 'nullable|string',
+            'description' => 'nullable|string|max:1000',
+        ], [
+            'business_id.required' => 'Silakan pilih bisnis.',
+            'capital_name.required' => 'Nama modal wajib diisi.',
+            'amount.required' => 'Jumlah modal wajib diisi.',
+            'amount.numeric' => 'Jumlah modal harus berupa angka.',
+            'amount.min' => 'Jumlah modal minimal Rp1.',
+            'capital_date.required' => 'Tanggal modal wajib diisi.',
         ]);
 
         Capital::create($request->all());
@@ -62,7 +69,15 @@ class CapitalController extends Controller
             'capital_name' => 'required|string|max:255',
             'amount' => 'required|numeric|min:1',
             'capital_date' => 'required|date',
-            'description' => 'nullable|string',
+            'description' => 'nullable|string|max:1000',
+        ], [
+            'business_id.required' => 'Silakan pilih bisnis.',
+            'capital_name.required' => 'Nama modal wajib diisi.',
+            'amount.required' => 'Jumlah modal wajib diisi.',
+            'amount.numeric' => 'Jumlah modal harus berupa angka.',
+            'amount.min' => 'Jumlah modal minimal Rp1.',
+            'capital_date.required' => 'Tanggal modal wajib diisi.',
+            'description.max' => 'Keterangan tidak boleh lebih dari 1000 karakter.',
         ]);
 
         $capital->update($request->only([
