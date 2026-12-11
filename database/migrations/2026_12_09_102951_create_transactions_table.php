@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('transaction_code')->unique();
             $table->date('transaction_date');
             $table->string('description')->nullable();
+            $table->enum('type', ['income', 'expense']);
             $table->decimal('amount', 15, 2);
             $table->string('status')->default('pending');
             $table->timestamps();
