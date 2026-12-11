@@ -80,11 +80,18 @@
 
                     <p>{{ $business->qris->qris_name }}</p>
 
-                    <img src="{{ asset('storage/' . $business->qris->qris_image) }}"
+                    <button type="button"
+                        class="btn p-0 border-0 bg-transparent"
+                        onclick="openQrisPreview(this)"
+                        data-image="{{ asset('storage/' . $business->qris->qris_image) }}"
+                        data-name="{{ $business->qris->qris_name }}">
+
+                        <img src="{{ asset('storage/' . $business->qris->qris_image) }}"
                             alt="QRISS"
                             width="200"
                             class="img-fluid"
-                            style="max-width: 200px;">
+                            style="max-width: 200px; cursor: pointer;">
+                    </button>
 
                 @else
                     <p class="text-muted">
@@ -101,4 +108,26 @@
     </div>
 </div>
 
+<div id="qrisPreview" class="qris-fullscreen">
+    <button type="button"
+            class="qris-close"
+            onclick="closeQrisPreview()">
+        &times;
+    </button>
+
+    <img id="qrisPreviewImage" src="" alt="QRISS">
+</div>
+
+<script>
+    function openQrisPreview(button) {
+        const imageSrc = button.dataset.image;
+        
+        document.getElementById('qrisPreviewImage').src = imageSrc;
+        document.getElementById('qrisPreview').style.display = 'flex';
+    }
+
+    function closeQrisPreview() {
+        document.getElementById('qrisPreview').style.display = 'none';
+    }
+</script>
 @endsection
