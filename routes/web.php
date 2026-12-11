@@ -38,3 +38,9 @@ Route::get('/qris', [QrisController::class, 'index'])
 
 Route::post('/qris', [QrisController::class, 'store'])
 ->name('qris.store');
+
+Route::get('/qris/{qris}/edit', [QrisController::class, 'edit'])
+->name('qris.edit');
+
+Route::put('/qris/{qris}', [QrisController::class, 'update'])
+->name('qris.update');
