@@ -32,6 +32,17 @@ class TransactionController extends Controller
         $businesses = Business::all();
         return view('transactions.create', compact('businesses'));
     }
+
+    public function edit(Transaction $transaction)
+    {
+        $businesses = Business::all();
+
+        return view('transactions.edit', compact (
+            'transaction',
+            'businesses'
+        ));
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
