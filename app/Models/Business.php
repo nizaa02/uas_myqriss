@@ -24,4 +24,9 @@ class Business extends Model
     {
         return $this->hasOne(BusinessQris::class);
     }
+
+    public function capitals(): HasMany
+    {
+        return $this->hasMany(Capital::class);
+    }
 }
