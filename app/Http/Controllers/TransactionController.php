@@ -13,7 +13,18 @@ class TransactionController extends Controller
         $transactions = Transaction::with('business')
             ->latest('transaction_date')
             ->get();
-        return view('transactions.index', compact('transactions'));
+        
+        $incomeTotal = Transaction::where('type', 'income')
+            ->sum('amount');
+        
+        $expenseTotal = Transaction::where('type', 'expense')
+            ->sum('amount');
+
+        return view('transactions.index', compact(
+            'transactions',
+            'incomeTotal',
+            'expenseTotal'
+        ));
     }
 
     public function create()
