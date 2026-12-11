@@ -37,7 +37,7 @@
         </div>
 
         <a href="{{ route('transactions.create') }}" 
-            class="btn btn-primay">
+            class="btn btn-primary">
             <i class="bi bi-plus-circle"></i>
             Tambah Transaksi
         </a>
