@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('business_qris', function (Blueprint $table) {
-            $table->string('qris_image')->nullable();
-        });
+        if (!Schema::hasColumn('business_qris', 'qris_image')) {
+            Schema::table('business_qris', function (Blueprint $table) {
+                $table->string('qris_image')->nullable();
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('business_qris', function (Blueprint $table) {
-            $table->dropColumn('qris_image');
-        });
+        if (Schema::hasColumn('business_qris', 'qris_image')) {
+            Schema::table('business_qris', function (Blueprint $table) {
+                $table->dropColumn('qris_image');
+            });
+        }
     }
 };
