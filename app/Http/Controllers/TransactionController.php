@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaction;
 use App\Models\Business;
-
+use Illuminate\Http\Request;
+ 
 class TransactionController extends Controller
 {
     public function index()
@@ -19,5 +20,24 @@ class TransactionController extends Controller
     {
         $businesses = Business::all();
         return view('transactions.create', compact('businesses'));
+    }
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'business_id' => 'required|exists:businesses,id',
+            'transaction_date' => 'required|date',
+            'description' => 'nullable|string|max:255',
+            'type' => 'required|in:income,expense',
+            'amount' => 'required|numeric|min:1',
+        ]);
+
+        $validated['transaction_code'] = 'TRX-' . strtoupper(uniqid());
+        $validated['status'] = 'success';
+
+        Transaction::create($validated);
+
+        return redirect()
+            ->route('transactions.index')
+            ->with('success', 'Transaksi berhasil ditambahkan!');
     }
 }
