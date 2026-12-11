@@ -99,6 +99,13 @@
                         Edit QRISS
                     </a>
 
+                    <a href="{{ route('qris.print', $business->qris->id) }}"
+                        target="_blank"
+                        class="btn btn-sm btn-success mt-2">
+                        <i class="bi bi-printer"></i>
+                        Cetak QRISS
+                    </a>
+
                 @else
                     <p class="text-muted">
                         QRISS belum tersedia.
