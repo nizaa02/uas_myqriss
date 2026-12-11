@@ -133,6 +133,58 @@
     <div class="card p-3">
         <h4>Riwayat Modal</h4>
 
+        <form action="{{ route('capital.index') }}" method="GET" class="mb-3">
+
+            <div class="row g-2">
+
+                <div class="col-md-4">
+                    <input type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Cari nama modal, bisnis, atau keterangan..."
+                        value="{{ request('search') }}">
+                </div>
+
+                <div class="col-md-2">
+                    <select name="business_id" class="form-control">
+                        <option value="">Semua Bisnis</option>
+                        @foreach ($businesses as $business)
+                            <option value="{{ $business->id }}"
+                                {{ request('business_id') == $business->id ? 'selected' : '' }}>
+                                {{ $business->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <input type="date"
+                        name="start_date"
+                        class="form-control"
+                        value="{{ request('start_date') }}">
+                </div>
+
+                <div class="col-md-2">
+                    <input type="date"
+                        name="end_date"
+                        class="form-control"
+                        value="{{ request('end_date') }}">
+                </div>
+
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary">
+                        Cari / Filter
+                    </button>
+
+                    <a href="{{ route('capital.index') }}"
+                        class="btn btn-secondary">
+                        Reset
+                    </a>
+                </div>
+
+            </div>
+        </form>
+
         <div class="table-responsive">
             <table class="table table-bordered">
                 <thead>
