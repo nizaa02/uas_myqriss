@@ -14,7 +14,7 @@
                 <i class="bi bi-wallet2"></i>
             </div>
             <p>Total Pemasukan</p>
-            <h4>Rp0</h4>
+            <h4>Rp{{ number_format($incomeTotal, 0, ',', '.') }}</h4>
         </div>
     </div>
 
@@ -24,7 +24,7 @@
                 <i class="bi bi-graph-down-arrow"></i>
             </div>
             <p>Total Pengeluaran</p>
-            <h4>Rp0</h4>
+            <h4>Rp{{ number_format($expenseTotal, 0, ',', '.') }}</h4>
         </div>
     </div>
 </div>
@@ -56,11 +56,38 @@
             </thead>
 
             <tbody>
-                <tr>
-                    <td colspan="5" class="text-center">
-                        Belum ada transaksi.
-                    </td>
-                </tr>
+                @forelse($transactions as $transaction)
+                    <tr>
+                        <td>{{ $transaction->transaction_code }}</td>
+                        <td>
+                            {{ \Illuminate\Support\Carbon::parse($transaction->transaction_date)->format('d/m/Y') }}
+                        </td>
+                        <td>
+                            {{ $transaction->description ?? '-' }}
+                            <br>
+                            <small class="text-muted">
+                                {{ $transaction->business->name ?? '-' }}
+                            </small>
+                        </td>
+                        <td>
+                            <span class="{{ $transaction->type == 'income' ? 'text-success' : 'text-danger' }}">
+                                {{ $transaction->type == 'income' ? '+' : '-' }}
+                                Rp{{ number_format($transaction->amount, 0, ',', '.') }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-success">
+                                {{ ucfirst($transaction->status) }}
+                            </span>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            Belum ada transaksi.
+                        </td>
+                    </tr>
+                @endforelse
             </tbody>
         </table>
     </div>
