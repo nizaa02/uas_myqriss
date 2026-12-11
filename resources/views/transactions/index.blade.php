@@ -81,10 +81,30 @@
                                 {{ ucfirst($transaction->status) }}
                             </span>
                         </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{{ route('transactions.edit', $transaction->id) }}"
+                                    class="btn btn-sm btn-warning">
+                                    <i class="bi bi-pencil-square"></i>
+                                    Edit
+                                </a>
+                                <form action="{{ route('transactions.destroy', $transaction->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i>
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="text-center">
+                        <td colspan="6" class="text-center">
                             Belum ada transaksi.
                         </td>
                     </tr>
