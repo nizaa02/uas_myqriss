@@ -100,7 +100,7 @@
         <div class="line"></div>
 
         <img
-            src="{{ public_path('storage/' . $qris->qris_image) }}"
+            src="{{ $image }}"
             class="qris-image"
             alt="QRIS"
         >
