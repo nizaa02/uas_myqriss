@@ -52,6 +52,7 @@
                     <th>Deskripsi</th>
                     <th>Nominal</th>
                     <th>Status</th>
+                    <th>Aksi</th>
                 </tr>
             </thead>
 
