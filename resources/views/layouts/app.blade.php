@@ -31,14 +31,18 @@
                     <span>Bisnis Saya</span>
                 </a>
 
-                <a href="{{ route('qris.index') }}">
+                <a href="{{ route('qris.index') }}"
+                    class="menu-link {{ request()->routeIs('qris.*') ? 'active' : '' }}">
                     <i class="bi bi-qr-code"></i>
-                    QRISS
+                    <span>QRISS</span>
                 </a>
-                <a href="{{ route('transactions.index') }}" class="nav-link">
+
+                <a href="{{ route('transactions.index') }}"
+                    class="menu-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}">
                     <i class="bi bi-arrow-left-right"></i>
                     <span>Transaksi</span>
                 </a>
+                
                 <a href="#" class="menu-link">
                     <i class="bi bi-wallet2"></i>
                     <span>Modal</span>
