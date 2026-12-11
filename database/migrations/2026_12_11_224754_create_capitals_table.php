@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('capitals', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('business_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->string('capital_name');
+            $table->decimal('amount', 15, 2);
+            $table->date('capital_date');
+            $table->text('description')->nullable();
+            
             $table->timestamps();
         });
     }
