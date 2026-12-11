@@ -64,6 +64,41 @@
         <h3>Rp {{ number_format($totalCapital, 0, ',', '.') }}</h3>
     </div>
 
+    <div class="card p-3 mb-4">
+        <h4>Rekapitulasi Modal Per Bisnis</h4>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nama Bisnis</th>
+                        <th>Total Modal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @forelse($rekapModal as $businessId => $items)
+                        <tr>
+                            <td>
+                                {{ $items->first()->business->name ?? '-' }}
+                            </td>
+
+                            <td>
+                                Rp {{ number_format($items->sum('amount'), 0, ',', '.') }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="2" class="text-center">
+                                Belum ada data modal.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
     <div class="card p-3">
         <h4>Riwayat Modal</h4>
 
@@ -100,7 +135,7 @@
                                     <i class="bi bi-pencil-square"></i>
                                     Edit
                                 </a>
-                                
+
                                 <form action="{{ route('capital.destroy', $capital->id) }}"
                                     method="POST"
                                     onsubmit="return confirm('Yakin ingin menghapus data modal ini?')">
