@@ -33,6 +33,9 @@ Route::get('/transactions', [TransactionController::class, 'index'])
 Route::get('/transactions/create', [TransactionController::class, 'create'])
 ->name('transactions.create');
 
+Route::post('/transactions', [TransactionController::class, 'store'])
+->name('transactions.store');
+
 Route::get('/qris', [QrisController::class, 'index'])
 ->name('qris.index');
 
