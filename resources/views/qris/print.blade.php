@@ -1,159 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cetak QRIS - {{ $qris->business->name }}</title>
+    <title>QRIS {{ $qris->business->name }}</title>
 
     <style>
-        * {
-            box-sizing: border-box;
+        @page {
+            size: A5 portrait;
+            margin: 15px;
         }
 
         body {
-            margin: 0;
-            padding: 30px;
-            background: #EFF7FC;
-            font-family: Arial, sans-serif;
+            font-family: DejaVu Sans, sans-serif;
             color: #263746;
+            margin: 0;
+            padding: 0;
         }
 
-        .print-container {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 25px;
-        }
-
-        .qris-card {
-            width: 10cm;
-            min-height: 14cm;
+        .card {
+            border: 4px solid #318BCB;
+            border-radius: 15px;
             padding: 25px;
-            background: white;
-            border: 5px solid #D9EEFC;
-            border-radius: 18px;
             text-align: center;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
+            min-height: 480px;
         }
 
         .brand {
-            font-size: 27px;
+            font-size: 30px;
             font-weight: bold;
             color: #318BCB;
             margin-bottom: 8px;
         }
 
         .subtitle {
-            font-size: 12px;
-            color: #7B8995;
+            font-size: 13px;
+            letter-spacing: 2px;
             margin-bottom: 25px;
         }
 
-        .business-name {
-            font-size: 22px;
+        .business {
+            font-size: 23px;
             font-weight: bold;
+            margin-bottom: 10px;
             text-transform: uppercase;
-            margin-bottom: 8px;
         }
 
-        .instruction {
-            font-size: 12px;
+        .qris-name {
+            font-size: 13px;
             color: #7B8995;
             margin-bottom: 20px;
         }
 
         .qris-image {
-            width: 100%;
-            max-width: 230px;
-            height: auto;
+            width: 230px;
+            height: 230px;
             object-fit: contain;
-            margin: 0 auto 20px;
+        }
+
+        .instruction {
+            font-size: 13px;
+            margin-top: 20px;
+            color: #263746;
         }
 
         .footer {
-            font-size: 12px;
-            font-weight: bold;
+            margin-top: 25px;
+            font-size: 11px;
             color: #318BCB;
+            font-weight: bold;
         }
 
-        .print-button {
-            display: block;
-            margin: 0 auto;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-            background: #318BCB;
-            color: white;
-            font-size: 15px;
-            cursor: pointer;
-        }
-
-        @page {
-            size: A5 portrait;
-            margin: 0;
-        }
-
-        @media print {
-            body {
-                padding: 0;
-                background: white;
-            }
-
-            .print-container {
-                margin: 0;
-            }
-
-            .qris-card {
-                margin: 1cm auto;
-                box-shadow: none;
-            }
-
-            .print-button {
-                display: none;
-            }
+        .line {
+            width: 70%;
+            border-top: 2px solid #D9EEFC;
+            margin: 20px auto;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="print-container">
-        <div class="qris-card">
+    <div class="card">
 
-            <div>
-                <div class="brand">MyQRISS</div>
-                <div class="subtitle">
-                    QRIS PEMBAYARAN
-                </div>
+        <div class="brand">MyQRISS</div>
 
-                <div class="business-name">
-                    {{ $qris->business->name }}
-                </div>
-
-                <div class="instruction">
-                    {{ $qris->qris_name }}
-                </div>
-            </div>
-
-            <img
-                src="{{ asset('storage/' . $qris->qris_image) }}"
-                alt="QRIS {{ $qris->business->name }}"
-                class="qris-image"
-            >
-
-            <div class="footer">
-                Pindai QRIS untuk melakukan pembayaran
-            </div>
-
+        <div class="subtitle">
+            QRIS PEMBAYARAN
         </div>
-    </div>
 
-    <button class="print-button" onclick="window.print()">
-        Cetak QRIS
-    </button>
+        <div class="business">
+            {{ $qris->business->name }}
+        </div>
+
+        <div class="qris-name">
+            {{ $qris->qris_name }}
+        </div>
+
+        <div class="line"></div>
+
+        <img
+            src="{{ public_path('storage/' . $qris->qris_image) }}"
+            class="qris-image"
+            alt="QRIS"
+        >
+
+        <div class="instruction">
+            Pindai QRIS di atas untuk melakukan pembayaran
+        </div>
+
+        <div class="footer">
+            TERIMA KASIH TELAH BERBELANJA
+        </div>
+
+    </div>
 
 </body>
 </html>
