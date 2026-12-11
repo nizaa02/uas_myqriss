@@ -43,7 +43,8 @@
                     <span>Transaksi</span>
                 </a>
                 
-                <a href="#" class="menu-link">
+                <a href="{{ route('capital.index') }}"
+                    class="menu-link {{ request()->routeIs('capital.*') ? 'active' : '' }}">
                     <i class="bi bi-wallet2"></i>
                     <span>Modal</span>
                 </a>

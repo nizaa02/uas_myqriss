@@ -2,9 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BusinessController;
-use App\Http\Controllers\CapitalController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\QrisController;
+use App\Http\Controllers\CapitalController;
 
 Route::get('/', function () {
     return view('dashboard.index');
