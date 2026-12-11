@@ -95,6 +95,12 @@
                             </td>
                             <td>{{ $capital->description ?? '-' }}</td>
                             <td>
+                                <a href="{{ route('capital.edit', $capital->id) }}"
+                                class="btn btn-warning btn-sm">
+                                    <i class="bi bi-pencil-square"></i>
+                                    Edit
+                                </a>
+                                
                                 <form action="{{ route('capital.destroy', $capital->id) }}"
                                     method="POST"
                                     onsubmit="return confirm('Yakin ingin menghapus data modal ini?')">
