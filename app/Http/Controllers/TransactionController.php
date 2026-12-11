@@ -60,6 +60,15 @@ class TransactionController extends Controller
             ->with('success', 'Transaksi berhasil diperbarui!');
     }
 
+    public function destroy(Transaction $transaction)
+    {
+        $transaction->delete();
+
+        return redirect()
+            ->route('transactions.index')
+            ->with('success', 'Transaksi berhasil dihapus!');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
