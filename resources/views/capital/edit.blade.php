@@ -33,7 +33,7 @@
                 <input type="text"
                     name="capital_name"
                     class="form-control"
-                    value="{{ $capital->capital_name }}"
+                    value="{{ old('capital_name', $capital->capital_name) }}"
                     required>
             </div>
 
@@ -42,7 +42,7 @@
                 <input type="number"
                     name="amount"
                     class="form-control"
-                    value="{{ $capital->amount }}"
+                    value="{{ old('amount', $capital->amount) }}"
                     min="1"
                     step="0.01"
                     required>
@@ -53,7 +53,7 @@
                 <input type="date"
                     name="capital_date"
                     class="form-control"
-                    value="{{ $capital->capital_date->format('Y-m-d') }}"
+                    value="{{ old('capital_date', $capital->capital_date->format('Y-m-d')) }}"
                     required>
             </div>
 
@@ -61,7 +61,7 @@
                 <label>Keterangan</label>
                 <textarea name="description"
                     class="form-control"
-                    maxlength="1000">{{ $capital->description }}</textarea>
+                    maxlength="1000">{{ old('description', $capital->description) }}</textarea>
             </div>
 
             <button type="submit" class="btn btn-primary">
