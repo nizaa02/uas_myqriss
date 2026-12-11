@@ -93,6 +93,12 @@
                             style="max-width: 200px; cursor: pointer;">
                     </button>
 
+                    <a href="{{ route('qris.edit', $business->qris->id) }}"
+                        class="btn btn-sm btn-primary mt-2">
+                        <i class="bi bi-pencil-square"></i>
+                        Edit QRISS
+                    </a>
+
                 @else
                     <p class="text-muted">
                         QRISS belum tersedia.
@@ -121,7 +127,7 @@
 <script>
     function openQrisPreview(button) {
         const imageSrc = button.dataset.image;
-        
+
         document.getElementById('qrisPreviewImage').src = imageSrc;
         document.getElementById('qrisPreview').style.display = 'flex';
     }

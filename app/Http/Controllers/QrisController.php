@@ -11,7 +11,7 @@ class QrisController extends Controller
 {
     public function index()
     {
-        $business = Business::with('qris')->get();
+        $businesses = Business::with('qris')->get();
 
         return view('qris.index', [
             'businesses' => $businesses
