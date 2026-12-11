@@ -18,10 +18,13 @@ class CapitalController extends Controller
 
         $totalCapital = Capital::sum('amount');
 
+        $rekapModal = $capitals->groupBy('business_id');
+
         return view('capital.index', compact(
             'capitals',
             'businesses',
-            'totalCapital'
+            'totalCapital',
+            'rekapModal'
         ));
     }
 
