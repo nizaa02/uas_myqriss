@@ -43,6 +43,32 @@ class TransactionController extends Controller
         ));
     }
 
+    public function update(Request $request, Transaction $transaction)
+    {
+        $validated = $request->validate([
+            'business_id' => 'required|exists:businesses,id',
+            'transaction_date' => 'required|date',
+            'description' => 'nullable|string|max:255',
+            'type' => 'required|in:income,expense',
+            'amount' => 'required|numeric|min:1',
+        ]);
+
+        $transaction->update($validated);
+
+        return redirect()
+            ->route('transactions.index')
+            ->with('success', 'Transaksi berhasil diperbarui!');
+    }
+
+    public function destroy(Transaction $transaction)
+    {
+        $transaction->delete();
+
+        return redirect()
+            ->route('transactions.index')
+            ->with('success', 'Transaksi berhasil dihapus!');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
