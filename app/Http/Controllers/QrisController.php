@@ -80,4 +80,9 @@ class QrisController extends Controller
             ->route('qris.index')
             ->with('success', 'QRISS berhasil diperbarui!');
     }
+    public function print(BusinessQris $qris)
+    {
+        $qris->load('business');
+        return view('qris.print', compact('qris'));
+    }
 }
