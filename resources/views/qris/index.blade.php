@@ -73,7 +73,8 @@
     @forelse($businesses as $business)
 
         <div class="col-md-6">
-            <div class="border rounded p-3">
+            <div class="border rounded p-3 d-inline-block"
+                style="width: fit-content; max-width: 100%;">
                 <h6>{{ $business->name }}</h6>
 
                 @if($business->qris)
@@ -93,17 +94,18 @@
                             style="max-width: 200px; cursor: pointer;">
                     </button>
 
-                    <a href="{{ route('qris.edit', $business->qris->id) }}"
-                        class="btn btn-sm btn-primary mt-2">
-                        <i class="bi bi-pencil-square"></i>
-                        Edit QRISS
-                    </a>
+                    <div class="d-flex flex-column gap-2 mt-3">
+                        <a href="{{ route('qris.edit', $business->qris->id) }}"
+                            class="btn btn-sm btn-primary">
+                            <i class="bi bi-pencil-square"></i>
+                            Edit QRISS
+                        </a>
 
-                    <a href="{{ route('qris.download', $business->qris->id) }}"
-                        class="btn btn-sm btn-success mt-2">
-                        <i class="bi bi-file-earmark-pdf"></i>
-                        Unduh PDF QRISS
-                    </a>
+                        <a href="{{ route('qris.download', $business->qris->id) }}"
+                            class="btn btn-sm btn-success">
+                            <i class="bi bi-file-earmark-pdf"></i>
+                            Unduh PDF QRISS
+                        </a>
 
                 @else
                     <p class="text-muted">
