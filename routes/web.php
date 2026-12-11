@@ -45,5 +45,5 @@ Route::get('/qris/{qris}/edit', [QrisController::class, 'edit'])
 Route::put('/qris/{qris}', [QrisController::class, 'update'])
 ->name('qris.update');
 
-Route::get('/qris/{qris}/print', [QrisController::class, 'print'])
-->name('qris.print');
+Route::get('/qris/{qris}/download', [QrisController::class, 'download'])
+->name('qris.download');
