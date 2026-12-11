@@ -14,7 +14,7 @@ class QrisController extends Controller
         $business = Business::with('qris')->get();
 
         return view('qris.index', [
-            'businesses' => $business
+            'businesses' => $businesses
         ]);
     }
 
@@ -50,5 +50,34 @@ class QrisController extends Controller
         ->route('qris.index')
         ->with('success', 'QRISS berhasil disimpan!');
     }
-    
+    public function edit(BusinessQris $qris)
+    {
+        $qris->load('business');
+        return view('qris.edit', compact('qris'));
+    }
+    public function update(Request $request, BusinessQris $qris)
+    {
+        $request->validate([
+            'qris_name' => 'required|string|max:255',
+            'qris_image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+        $data = [
+            'qris_name' => $request->qris_name,
+        ];
+        if ($request->hasFile('qris_image')) {
+            $oldImage = $qris->qris_image;
+
+            $path = $request->file('qris_image')
+                ->store('qris', 'public');
+            
+            $data['qris_image'] = $path;
+
+            Storage::disk('public')->delete($oldImage);
+        }
+        $qris->update($data);
+
+        return redirect()
+            ->route('qris.index')
+            ->with('success', 'QRISS berhasil diperbarui!');
+    }
 }
