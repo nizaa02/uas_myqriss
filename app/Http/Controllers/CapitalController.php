@@ -8,17 +8,45 @@ use Illuminate\Http\Request;
 
 class CapitalController extends Controller
 {
-    public function index()
+    
+    public function index(Request $request)
     {
-        $capitals = Capital::with('business')
-            ->latest('capital_date')
-            ->get();
+        $query = Capital::with('business')
+            ->latest('capital_date');
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('capital_name', 'like', "%{$search}%")
+                ->orWhere('description', 'like', "%{$search}%")
+                ->orWhereHas('business', function ($b) use ($search) {
+                    $b->where('name', 'like', "%{$search}%");
+                });
+            });
+        }
+
+        if ($request->filled('business_id')) {
+            $query->where('business_id', $request->business_id);
+        }
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('capital_date', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('capital_date', '<=', $request->end_date);
+        }
+
+        $capitals = $query->get();
 
         $businesses = Business::all();
 
         $totalCapital = Capital::sum('amount');
 
-        $rekapModal = $capitals->groupBy('business_id');
+        $rekapModal = Capital::with('business')
+            ->get()
+            ->groupBy('business_id');
 
         return view('capital.index', compact(
             'capitals',
