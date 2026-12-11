@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\CapitalController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\QrisController;
 
@@ -50,3 +51,12 @@ Route::put('/qris/{qris}', [QrisController::class, 'update'])
 
 Route::get('/qris/{qris}/download', [QrisController::class, 'download'])
 ->name('qris.download');
+
+Route::get('/modal', [CapitalController::class, 'index'])
+    ->name('capital.index');
+
+Route::post('/modal', [CapitalController::class, 'store'])
+    ->name('capital.store');
+
+Route::delete('/modal/{capital}', [CapitalController::class, 'destroy'])
+    ->name('capital.destroy');
