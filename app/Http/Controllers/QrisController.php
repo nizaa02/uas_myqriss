@@ -6,6 +6,7 @@ use App\Models\Business;
 use App\Models\BusinessQris;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class QrisController extends Controller
 {
@@ -80,9 +81,14 @@ class QrisController extends Controller
             ->route('qris.index')
             ->with('success', 'QRISS berhasil diperbarui!');
     }
-    public function print(BusinessQris $qris)
+    public function download(BusinessQris $qris)
     {
         $qris->load('business');
+
+        $pdf = Pdf::loadView('qris.print', compact('qris'))
+            ->setPaper('a5', 'portrait');
+        
+        $fileName = 'QRIS-' . $qris->business->name . '.pdf';
         return view('qris.print', compact('qris'));
     }
 }
