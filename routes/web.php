@@ -53,10 +53,16 @@ Route::get('/qris/{qris}/download', [QrisController::class, 'download'])
 ->name('qris.download');
 
 Route::get('/modal', [CapitalController::class, 'index'])
-    ->name('capital.index');
+->name('capital.index');
 
 Route::post('/modal', [CapitalController::class, 'store'])
-    ->name('capital.store');
+->name('capital.store');
 
 Route::delete('/modal/{capital}', [CapitalController::class, 'destroy'])
-    ->name('capital.destroy');
+->name('capital.destroy');
+
+Route::get('/modal/{capital}/edit', [CapitalController::class, 'edit'])
+->name('capital.edit');
+
+Route::put('/modal/{capital}', [CapitalController::class, 'update'])
+->name('capital.update');
