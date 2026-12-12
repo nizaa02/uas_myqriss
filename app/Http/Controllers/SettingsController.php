@@ -18,6 +18,11 @@ class SettingsController extends Controller
     {
         $user = Auth::user();
 
+        if (!$user) {
+            return redirect()->back()
+                ->with('error', 'Silakan login terlebih dahulu.');
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => [
