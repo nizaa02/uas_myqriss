@@ -9,6 +9,7 @@
     <p>Kelola informasi akun Myqriss kamu.</p>
 </div>
 
+{{-- INFORMASI PROFIL --}}
 <div class="activity-card">
     <h5>Informasi Profil</h5>
     <p>Perbarui nama dan email akun kamu.</p>
@@ -50,7 +51,10 @@
             Simpan Perubahan
         </button>
     </form>
+</div>
 
+
+{{-- UBAH PASSWORD --}}
 <div class="activity-card mt-4">
     <h5>Ubah Password</h5>
     <p>Perbarui password akun Myqriss kamu.</p>
@@ -94,8 +98,6 @@
             Simpan Password
         </button>
     </form>
-</div>
-
 </div>
 
 @endsection
