@@ -102,4 +102,7 @@ Route::post('/logout', [AuthController::class, 'logout'])
 ->name('logout');
 
 Route::get('/pengaturan', [SettingsController::class, 'index'])
-    ->name('settings.index');
+->name('settings.index');
+
+Route::put('/pengaturan/profil', [SettingsController::class, 'updateProfile'])
+->name('settings.profile.update');
