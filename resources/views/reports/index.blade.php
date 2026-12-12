@@ -65,6 +65,13 @@
             <h4>Rp{{ number_format($profitLoss, 0, ',', '.') }}</h4>
         </div>
     </div>
+
+    <div class="col-md-3">
+        <div class="card p-3">
+            <h6>Total Modal</h6>
+            <h4>Rp{{ number_format($totalCapital, 0, ',', '.') }}</h4>
+        </div>
+    </div>
 </div>
 
 <div class="card p-3 mt-4">
