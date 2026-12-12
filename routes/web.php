@@ -106,3 +106,13 @@ Route::get('/pengaturan', [SettingsController::class, 'index'])
 
 Route::put('/pengaturan/profil', [SettingsController::class, 'updateProfile'])
 ->name('settings.profile.update');
+
+Route::middleware('auth')->group(function () {
+
+    Route::get('/pengaturan', [SettingsController::class, 'index'])
+        ->name('settings.index');
+
+    Route::put('/pengaturan/profil', [SettingsController::class, 'updateProfile'])
+        ->name('settings.profile.update');
+
+});
