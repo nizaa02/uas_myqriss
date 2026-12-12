@@ -115,7 +115,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/pengaturan/profil', [SettingsController::class, 'updateProfile'])
         ->name('settings.profile.update');
 
+    Route::put('/pengaturan/password', [SettingsController::class, 'updatePassword'])
+        ->name('settings.password.update');
+
 });
 
-Route::put('/pengaturan/password', [SettingsController::class, 'updatePassword'])
-->name('settings.password.update');
