@@ -63,6 +63,15 @@
                     <span>Pengaturan Akun</span>
                 </a>
             </nav>
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+
+                <button type="submit" class="menu-link"
+                    style="border: none; background: none; width: 100%; text-align: left; cursor: pointer;">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </button>
+            </form>
         </aside>
         <main class="main-content">
             @yield('content')
