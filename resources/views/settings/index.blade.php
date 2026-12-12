@@ -27,7 +27,7 @@
             <label class="form-label">Nama Lengkap</label>
             <input type="text" name="name"
                 class="form-control"
-                value="{{ old('name', auth()->user()->name) }}"
+                value="{{ old('name', auth()->user()?->name) }}"
                 required>
             @error('name')
                 <small class="text-danger">{{ $message }}</small>
@@ -38,7 +38,7 @@
             <label class="form-label">Email</label>
             <input type="email" name="email"
                 class="form-control"
-                value="{{ old('email', auth()->user()->email) }}"
+                value="{{ old('email', auth()->user()?->email) }}"
                 required>
             @error('email')
                 <small class="text-danger">{{ $message }}</small>
