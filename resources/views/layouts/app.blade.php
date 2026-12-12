@@ -48,8 +48,9 @@
                     <i class="bi bi-wallet2"></i>
                     <span>Modal</span>
                 </a>
-                <a href="#" class="menu-link">
-                    <i class="bi bi-bar-chart"></i>
+                <a href="{{ route('reports.index') }}"
+                    class="menu-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+                    <i class="bi bi-file-earmark-text"></i>
                     <span>Laporan</span>
                 </a>
             </nav>
