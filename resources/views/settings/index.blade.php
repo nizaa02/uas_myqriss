@@ -50,6 +50,52 @@
             Simpan Perubahan
         </button>
     </form>
+
+<div class="activity-card mt-4">
+    <h5>Ubah Password</h5>
+    <p>Perbarui password akun Myqriss kamu.</p>
+
+    <form action="{{ route('settings.password.update') }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <div class="mb-3">
+            <label class="form-label">Password Lama</label>
+            <input type="password"
+                name="current_password"
+                class="form-control"
+                required>
+            @error('current_password')
+                <small class="text-danger">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password Baru</label>
+            <input type="password"
+                name="password"
+                class="form-control"
+                required>
+            @error('password')
+                <small class="text-danger">{{ $message }}</small>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Konfirmasi Password Baru</label>
+            <input type="password"
+                name="password_confirmation"
+                class="form-control"
+                required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-key"></i>
+            Simpan Password
+        </button>
+    </form>
+</div>
+
 </div>
 
 @endsection
