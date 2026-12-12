@@ -8,7 +8,7 @@
 </div>
 
 <div class="row g-3 dashboardn-cards">
-    <div class="col-md-4">
+    <div class="col-md-3">
         <div class="stat-card">
             <div class="stat-icon">
                 <i class="bi bi-wallet2"></i>
@@ -19,7 +19,7 @@
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
         <div class="stat-card">
             <div class="stat-icon">
                 <i class="bi bi-graph-down-arrow"></i>
@@ -30,7 +30,7 @@
         </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
         <div class="stat-card">
             <div class="stat-icon">
                 <i class="bi bi-wallet"></i>
@@ -38,6 +38,17 @@
             <p>Saldo Usaha</p>
             <h4>Rp{{ number_format($balance, 0, ',', '.') }}</h4>
             <small>Pemasukan dikurangi pengeluaran</small>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-cash-stack"></i>
+            </div>
+            <p>Total Modal</p>
+            <h4>Rp{{ number_format($totalCapital, 0, ',', '.') }}</h4>
+            <small>Total modal yang dimasukkan</small>
         </div>
     </div>
 </div>
