@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use App\Models\Capital;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -14,6 +15,7 @@ class DashboardController extends Controller
         $expenseTotal = Transaction::where('type', 'expense')
             ->sum('amount');
         $balance = $incomeTotal - $expenseTotal;
+        $totalCapital = Capital::sum('amount');
 
         $transactions = Transaction::with('business')
             ->latest('transaction_date')
@@ -24,7 +26,8 @@ class DashboardController extends Controller
             'incomeTotal',
             'expenseTotal',
             'balance',
-            'transactions'
+            'transactions',
+            'totalCapital'
         ));
     }
 }
