@@ -11,103 +11,94 @@ use App\Http\Controllers\ReportPdfController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingsController;
 
-Route::get('/', [DashboardController::class, 'index'])
-->name('dashboard');
-
-Route::get('/bisnis-saya', [BusinessController::class, 'index'])
-->name('business.index');
-
-Route::post('/bisnis-saya', [BusinessController::class, 'store'])
-->name('business.store');
-
-Route::get('/bisnis-saya/{business}/edit', [BusinessController::class, 'edit'])
-->name('business.edit');
-
-Route::put('/bisnis-saya/{business}', [BusinessController::class, 'update'])
-->name('business.update');
-
-Route::delete('/bisnis-saya/{business}', [BusinessController::class, 'destroy'])
-->name('business.destroy');
-
-Route::get('/bisnis-saya/{business}', [BusinessController::class, 'show'])
-->name('business.show');
-
-Route::get('/transactions', [TransactionController::class, 'index'])
-->name('transactions.index');
-
-Route::get('/transactions/create', [TransactionController::class, 'create'])
-->name('transactions.create');
-
-Route::post('/transactions', [TransactionController::class, 'store'])
-->name('transactions.store');
-
-Route::get('/transactions/{transaction}/edit', [TransactionController::class, 'edit'])
-->name('transactions.edit');
-
-Route::put('/transactions/{transaction}', [TransactionController::class, 'update'])
-->name('transactions.update');
-
-Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])
-->name('transactions.destroy');
-
-Route::get('/qris', [QrisController::class, 'index'])
-->name('qris.index');
-
-Route::post('/qris', [QrisController::class, 'store'])
-->name('qris.store');
-
-Route::get('/qris/{qris}/edit', [QrisController::class, 'edit'])
-->name('qris.edit');
-
-Route::put('/qris/{qris}', [QrisController::class, 'update'])
-->name('qris.update');
-
-Route::get('/qris/{qris}/download', [QrisController::class, 'download'])
-->name('qris.download');
-
-Route::get('/modal', [CapitalController::class, 'index'])
-->name('capital.index');
-
-Route::post('/modal', [CapitalController::class, 'store'])
-->name('capital.store');
-
-Route::delete('/modal/{capital}', [CapitalController::class, 'destroy'])
-->name('capital.destroy');
-
-Route::get('/modal/{capital}/edit', [CapitalController::class, 'edit'])
-->name('capital.edit');
-
-Route::put('/modal/{capital}', [CapitalController::class, 'update'])
-->name('capital.update');
-
-Route::get('/laporan', [ReportController::class, 'index'])
-->name('reports.index');
-
-Route::get('/laporan/pdf', [ReportPdfController::class, 'download'])
-->name('reports.pdf');
-
 Route::get('/register', [AuthController::class, 'showRegister'])
-->name('register');
+    ->name('register');
 
 Route::post('/register', [AuthController::class, 'register'])
-->name('register.store');
+    ->name('register.store');
 
 Route::get('/login', [AuthController::class, 'showLogin'])
-->name('login');
+    ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
-->name('login.store');
-
-Route::post('/logout', [AuthController::class, 'logout'])
-->name('logout');
-
-Route::get('/pengaturan', [SettingsController::class, 'index'])
-->name('settings.index');
-
-Route::put('/pengaturan/profil', [SettingsController::class, 'updateProfile'])
-->name('settings.profile.update');
+    ->name('login.store');
 
 Route::middleware('auth')->group(function () {
+
+    Route::get('/', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    Route::get('/bisnis-saya', [BusinessController::class, 'index'])
+        ->name('business.index');
+
+    Route::post('/bisnis-saya', [BusinessController::class, 'store'])
+        ->name('business.store');
+
+    Route::get('/bisnis-saya/{business}/edit', [BusinessController::class, 'edit'])
+        ->name('business.edit');
+
+    Route::put('/bisnis-saya/{business}', [BusinessController::class, 'update'])
+        ->name('business.update');
+
+    Route::delete('/bisnis-saya/{business}', [BusinessController::class, 'destroy'])
+        ->name('business.destroy');
+
+    Route::get('/bisnis-saya/{business}', [BusinessController::class, 'show'])
+        ->name('business.show');
+
+    Route::get('/transactions', [TransactionController::class, 'index'])
+        ->name('transactions.index');
+
+    Route::get('/transactions/create', [TransactionController::class, 'create'])
+        ->name('transactions.create');
+
+    Route::post('/transactions', [TransactionController::class, 'store'])
+        ->name('transactions.store');
+
+    Route::get('/transactions/{transaction}/edit', [TransactionController::class, 'edit'])
+        ->name('transactions.edit');
+
+    Route::put('/transactions/{transaction}', [TransactionController::class, 'update'])
+        ->name('transactions.update');
+
+    Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])
+        ->name('transactions.destroy');
+
+    Route::get('/qris', [QrisController::class, 'index'])
+        ->name('qris.index');
+
+    Route::post('/qris', [QrisController::class, 'store'])
+        ->name('qris.store');
+
+    Route::get('/qris/{qris}/edit', [QrisController::class, 'edit'])
+        ->name('qris.edit');
+
+    Route::put('/qris/{qris}', [QrisController::class, 'update'])
+        ->name('qris.update');
+
+    Route::get('/qris/{qris}/download', [QrisController::class, 'download'])
+        ->name('qris.download');
+
+    Route::get('/modal', [CapitalController::class, 'index'])
+        ->name('capital.index');
+
+    Route::post('/modal', [CapitalController::class, 'store'])
+        ->name('capital.store');
+
+    Route::delete('/modal/{capital}', [CapitalController::class, 'destroy'])
+        ->name('capital.destroy');
+
+    Route::get('/modal/{capital}/edit', [CapitalController::class, 'edit'])
+        ->name('capital.edit');
+
+    Route::put('/modal/{capital}', [CapitalController::class, 'update'])
+        ->name('capital.update');
+
+    Route::get('/laporan', [ReportController::class, 'index'])
+        ->name('reports.index');
+
+    Route::get('/laporan/pdf', [ReportPdfController::class, 'download'])
+        ->name('reports.pdf');
 
     Route::get('/pengaturan', [SettingsController::class, 'index'])
         ->name('settings.index');
@@ -118,5 +109,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/pengaturan/password', [SettingsController::class, 'updatePassword'])
         ->name('settings.password.update');
 
-});
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
+});
