@@ -57,7 +57,8 @@
             <div class="sidebar-divider"></div>
             <h6 class="sidebar-heading settings-heading">PENGATURAN</h6>
             <nav class="sidebar-menu">
-                <a href="#" class="menu-link">
+                <a href="{{ route('settings.index') }}"
+                    class="menu-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">
                     <i class="bi bi-gear"></i>
                     <span>Pengaturan Akun</span>
                 </a>
