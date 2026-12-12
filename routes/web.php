@@ -6,6 +6,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\QrisController;
 use App\Http\Controllers\CapitalController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReportController;
 
 Route::get('/', [DashboardController::class, 'index'])
 ->name('dashboard');
@@ -75,3 +76,6 @@ Route::get('/modal/{capital}/edit', [CapitalController::class, 'edit'])
 
 Route::put('/modal/{capital}', [CapitalController::class, 'update'])
 ->name('capital.update');
+
+Route::get('/laporan', [ReportController::class, 'index'])
+->name('reports.index');
