@@ -7,6 +7,7 @@ use App\Http\Controllers\QrisController;
 use App\Http\Controllers\CapitalController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportPdfController;
 
 Route::get('/', [DashboardController::class, 'index'])
 ->name('dashboard');
@@ -79,3 +80,6 @@ Route::put('/modal/{capital}', [CapitalController::class, 'update'])
 
 Route::get('/laporan', [ReportController::class, 'index'])
 ->name('reports.index');
+
+Route::get('/laporan/pdf', [ReportPdfController::class, 'download'])
+->name('reports.pdf');
