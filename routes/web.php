@@ -5,10 +5,10 @@ use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\QrisController;
 use App\Http\Controllers\CapitalController;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', function () {
-    return view('dashboard.index');
-})->name('dashboard');
+Route::get('/', [DashboardController::class, 'index'])
+->name('dashboard');
 
 Route::get('/bisnis-saya', [BusinessController::class, 'index'])
 ->name('business.index');
