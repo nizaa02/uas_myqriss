@@ -29,7 +29,7 @@
                 @foreach ($businesses as $business)
                     <option value="{{ $business->id }}"
                         {{ request('business_id') == $business->id ? 'selected' : '' }}>
-                        {{ $business->business_name }}
+                        {{ $business->name }}
                     </option>
                 @endforeach
             </select>
@@ -95,7 +95,7 @@
                     <tr>
                         <td>{{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d/m/Y') }}</td>
                         <td>{{ $transaction->transaction_code }}</td>
-                        <td>{{ $transaction->business->business_name ?? '-' }}</td>
+                        <td>{{ $transaction->business->name ?? '-' }}</td>
                         <td>{{ $transaction->description }}</td>
                         <td>
                             @if ($transaction->type == 'income')
@@ -139,7 +139,7 @@
                         <td>
                             {{ \Carbon\Carbon::parse($capital->capital_date)->format('d/m/Y') }}
                         </td>
-                        <td>{{ $capital->business->business_name ?? '-' }}</td>
+                        <td>{{ $capital->business->name ?? '-' }}</td>
                         <td>{{ $capital->capital_name }}</td>
                         <td>{{ $capital->description ?? '-' }}</td>
                         <td>

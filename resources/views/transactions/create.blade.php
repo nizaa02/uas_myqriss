@@ -19,8 +19,7 @@
             <select name="business_id" class="form-select" required>
                 <option value="">-- Pilih Bisnis --</option>
                 @foreach($businesses as $business)
-                    <option value="{{ $business->id }}"
-                        {{ old('business_id') == $business->id ? 'selected' : '' }}>
+                    <option value="{{ $business->id }}">
                         {{ $business->name }}
                     </option>
                 @endforeach
