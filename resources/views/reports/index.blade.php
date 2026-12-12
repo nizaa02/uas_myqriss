@@ -2,9 +2,17 @@
 @section('title', 'Laporan - Myqriss')
 @section('content')
 
-<div class="dashboard-heading">
-    <h4>Laporan Keuangan</h4>
-    <p>Ringkasan keuangan usaha kamu.</p>
+<div class="dashboard-heading d-flex justify-content-between align-items-center">
+    <div>
+        <h4>Laporan Keuangan</h4>
+        <p>Ringkasan keuangan usaha kamu.</p>
+    </div>
+
+    <a href="{{ route('reports.pdf', request()->query()) }}"
+        class="btn btn-primary" target="_blank">
+        <i class="bi bi-file-earmark-pdf"></i>
+        Cetak PDF
+    </a>
 </div>
 
 <form action="{{ route('reports.index') }}" method="GET" class="card p-3 mb-4">
