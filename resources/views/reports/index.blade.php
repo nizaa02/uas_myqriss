@@ -67,4 +67,47 @@
     </div>
 </div>
 
+<div class="card p-3 mt-4">
+    <h5 class="mb-3">Riwayat Transaksi</h5>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Kode Transaksi</th>
+                    <th>Bisnis</th>
+                    <th>Keterangan</th>
+                    <th>Jenis</th>
+                    <th>Jumlah</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse ($transactions as $transaction)
+                    <tr>
+                        <td>{{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d/m/Y') }}</td>
+                        <td>{{ $transaction->transaction_code }}</td>
+                        <td>{{ $transaction->business->business_name ?? '-' }}</td>
+                        <td>{{ $transaction->description }}</td>
+                        <td>
+                            @if ($transaction->type == 'income')
+                                <span class="badge bg-success">Pemasukan</span>
+                            @else
+                                <span class="badge bg-danger">Pengeluaran</span>
+                            @endif
+                        </td>
+                        <td>Rp{{ number_format($transaction->amount, 0, ',', '.') }}</td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="6" class="text-center">
+                            Belum ada transaksi.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 @endsection
