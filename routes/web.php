@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReportPdfController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SettingsController;
 
 Route::get('/', [DashboardController::class, 'index'])
 ->name('dashboard');
@@ -99,3 +100,6 @@ Route::post('/login', [AuthController::class, 'login'])
 
 Route::post('/logout', [AuthController::class, 'logout'])
 ->name('logout');
+
+Route::get('/pengaturan', [SettingsController::class, 'index'])
+    ->name('settings.index');
