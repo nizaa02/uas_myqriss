@@ -18,7 +18,18 @@ class TransactionExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        $query = Transaction::with('business');
+        // Jika user_id tidak tersedia, jangan ekspor data.
+        if (empty($this->filters['user_id'])) {
+            return collect();
+        }
+
+        $query = Transaction::with('business')
+            ->whereHas('business', function ($business) {
+                $business->where(
+                    'user_id',
+                    $this->filters['user_id']
+                );
+            });
 
         if (!empty($this->filters['start_date'])) {
             $query->whereDate(
@@ -63,7 +74,9 @@ class TransactionExport implements FromCollection, WithHeadings, WithMapping
             $transaction->transaction_date,
             $transaction->business->name ?? '-',
             $transaction->description,
-            $transaction->type == 'income' ? 'Pemasukan' : 'Pengeluaran',
+            $transaction->type == 'income'
+                ? 'Pemasukan'
+                : 'Pengeluaran',
             $transaction->amount
         ];
     }
