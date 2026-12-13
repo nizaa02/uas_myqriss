@@ -132,4 +132,60 @@ class ReportController extends Controller
             'chartProfitLoss'
         ));
     }
+    public function transactionHistory(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'business_id' => 'nullable|exists:businesses,id',
+        ]);
+
+        $query = Transaction::with('business');
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('transaction_date', '>=', $request->start_date);
+        }
+        if ($request->filled('end_date')) {
+            $request->whereDate('transaction_date', '<=', $request->end_date);
+        }
+        if ($request->filled('business_id')) {
+            $query->where('business_id', $request->business_id);
+        }
+        $transactions = $query
+            ->latest('transaction_date')
+            ->paginate(10)
+            ->withQueryString();
+        $businesses = Business::all();
+         return view('reports.transaction-history', compact(
+            'transactions',
+            'businesses'
+        ));
+    }
+    public function capitalHistory(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'business_id' => 'nullable|exists:businesses,id',
+        ]);
+        $query = Capital::with('business');
+        if ($request->filled('start_date')) {
+            $query->whereDate('capital_date', '>=', $request->start_date);
+        }
+        if ($request->filled('end_date')) {
+            $query->whereDate('capital_date', '<=', $request->end_date);
+        }
+        if ($request->filled('business_id')) {
+            $query->where('business_id', $request->business_id);
+        }
+        $capitals = $query
+            ->latest('capital_date')
+            ->paginate(10)
+            ->withQueryString();
+        $businesses = Business::all();
+        return view('reports.capital-history', compact(
+            'capitals',
+            'businesses'
+        ));
+    }
 }
