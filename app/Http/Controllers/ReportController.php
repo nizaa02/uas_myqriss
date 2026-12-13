@@ -89,6 +89,33 @@ class ReportController extends Controller
         // Hitung total modal
         $totalCapital = (clone $capitalQuery)->sum('amount');
 
+        $chartData = (clone $transactionQuery)
+            ->selectRaw("
+                MONTH(transaction_date) as month,
+                YEAR(transaction_date) as year,
+                SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as income,
+                SUM(CASE WHEN type = 'expense' THEN amount ELS 0 END) as expense
+            ")
+            ->groupByRaw('YEAR(transaction_date), MONTH(transaction_date)')
+            ->orderByRaw('YEAR(transaction_date), MONTH(transaction_date)')
+            ->get();
+        
+        $chartLabels = $chartData->map(function ($item) {
+             return \Carbon\Carbon::create(
+                $item->year,
+                $item->month,
+                1
+             )->translatedFormat('M Y');
+        });
+
+        $chartIncome = $chartData->pluck('income');
+
+        $chartExpense = $chartData->pluck('expense');
+
+        $chartProfitLoss = $chartData->map(function ($item) {
+            return $item->income - $item->expense;
+        });
+
         $businesses = Business::all();
 
         return view('reports.index', compact(
@@ -98,7 +125,11 @@ class ReportController extends Controller
             'expenseTotal',
             'profitLoss',
             'totalCapital',
-            'businesses'
+            'businesses',
+            'chartLabels',
+            'chartIncome',
+            'charExpense',
+            'chartProfitLoss'
         ));
     }
 }
