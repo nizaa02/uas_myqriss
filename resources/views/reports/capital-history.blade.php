@@ -70,6 +70,13 @@
 
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="mb-0">Data Riwayat Modal</h5>
+
+                <div class="d-flex gap-2">
+                    <a href="{{ route('reports.capitals.excel', request()->query()) }}"
+                        class="btn btn-success">
+                        Download Excel
+                    </a>
+                </div>
             </div>
 
             <div class="table-responsive">
