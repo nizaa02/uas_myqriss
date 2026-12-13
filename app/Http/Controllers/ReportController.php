@@ -15,10 +15,42 @@ class ReportController extends Controller
     public function index(Request $request)
     {
         $request->validate([
+            'period' => 'nullable|in:daily,weekly,monthly,custom',
+            'reference_date' => 'nullable|date',
             'start_date' => 'nullable|date',
             'end_date' => 'nullable|date|after_or_equal:start_date',
             'business_id' => 'nullable|exists:businesses,id',
         ]);
+
+        // Menentukan periode laporan
+        $period = $request->input('period', 'monthly');
+
+        $referenceDate = \Carbon\Carbon::parse(
+            $request->input('reference_date', now()->toDateString())
+        );
+
+        if ($period == 'daily') {
+            $startDate = $referenceDate->copy()->startOfDay();
+            $endDate = $referenceDate->copy()->endOfDay();
+
+        } elseif ($period == 'weekly') {
+            $startDate = $referenceDate->copy()->startOfWeek(\Carbon\Carbon::MONDAY);
+            $endDate = $referenceDate->copy()->endOfWeek(\Carbon\Carbon::SUNDAY);
+
+        } elseif ($period == 'monthly') {
+            $startDate = $referenceDate->copy()->startOfMonth();
+            $endDate = $referenceDate->copy()->endOfMonth();
+        
+        } else {
+            // Periode rentang tanggal
+            $startDate = $request->filled('start_date')
+                ? \Carbon\Carbon::parse($request->start_date)->startOfDay()
+                : now()->startOfMonth();
+
+            $endDate = $request->filled('end_date')
+                ? \Carbon\Carbon::parse($request->end_date)->endOfDay()
+                : now()->endOfDay();
+        }
 
         // Query transaksi
         $transactionQuery = Transaction::with('business');
@@ -26,54 +58,30 @@ class ReportController extends Controller
         // Query modal
         $capitalQuery = Capital::with('business');
 
-        // Filter tanggal awal dan akhir
-        if ($request->filled('start_date')) {
-            $transactionQuery->whereDate(
-                'transaction_date',
-                '>=',
-                $request->start_date
-            );
+        // Filter periode transaksi
+        $transactionQuery->whereBetween('transaction_date', [
+            $startDate,
+            $endDate
+        ]);
 
-            $capitalQuery->whereDate(
-                'capital_date',
-                '>=',
-                $request->start_date
-            );
-        }
-
-        if ($request->filled('end_date')) {
-            $transactionQuery->whereDate(
-                'transaction_date',
-                '<=',
-                $request->end_date
-            );
-
-            $capitalQuery->whereDate(
-                'capital_date',
-                '<=',
-                $request->end_date
-            );
-        }
+        // Filter periode modal
+        $capitalQuery->whereBetween('capital_date', [
+            $startDate,
+            $endDate
+        ]);
 
         // Filter berdasarkan bisnis
         if ($request->filled('business_id')) {
-            $transactionQuery->where(
-                'business_id',
-                $request->business_id
-            );
-
-            $capitalQuery->where(
-                'business_id',
-                $request->business_id
-            );
+            $transactionQuery->where('business_id', $request->business_id);
+            $capitalQuery->where('business_id', $request->business_id);
         }
 
-        // Ambil data
-        $transactions = $transactionQuery
+        // Ambil data transaksi dan modal
+        $transactions = (clone $transactionQuery)
             ->latest('transaction_date')
             ->get();
-
-        $capitals = $capitalQuery
+        
+        $capitals = (clone $capitalQuery)
             ->latest('capital_date')
             ->get();
 
@@ -94,21 +102,16 @@ class ReportController extends Controller
 
         $chartData = (clone $transactionQuery)
             ->selectRaw("
-                MONTH(transaction_date) as month,
-                YEAR(transaction_date) as year,
+                DATE(transaction_date) as date,
                 SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as income,
                 SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as expense
             ")
-            ->groupByRaw('YEAR(transaction_date), MONTH(transaction_date)')
-            ->orderByRaw('YEAR(transaction_date), MONTH(transaction_date)')
+            ->groupByRaw('DATE(transaction_date)')
+            ->orderByRaw('DATE(transaction_date)')
             ->get();
         
         $chartLabels = $chartData->map(function ($item) {
-            return \Carbon\Carbon::create(
-                $item->year,
-                $item->month,
-                1
-            )->translatedFormat('M Y');
+            return \Carbon\Carbon::parse($item->date)->format('d/m/Y');
         });
 
         $chartIncome = $chartData->pluck('income');
@@ -132,7 +135,11 @@ class ReportController extends Controller
             'chartLabels',
             'chartIncome',
             'chartExpense',
-            'chartProfitLoss'
+            'chartProfitLoss',
+            'period',
+            'referenceDate',
+            'startDate',
+            'endDate'
         ));
     }
     public function transactionHistory(Request $request)
