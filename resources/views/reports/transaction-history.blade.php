@@ -4,10 +4,13 @@
 
 <div class="container-fluid">
 
+    {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h4>Riwayat Transaksi</h4>
-            <p class="text-muted">Daftar seluruh pemasukan dan pengeluaran usaha.</p>
+            <p class="text-muted">
+                Daftar seluruh pemasukan dan pengeluaran usaha.
+            </p>
         </div>
 
         <a href="{{ route('reports.index') }}" class="btn btn-outline-primary">
@@ -68,19 +71,23 @@
     <div class="card border-0 shadow-sm">
         <div class="card-body">
 
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <h5 class="mb-0">Data Transaksi</h5>
 
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 flex-wrap">
 
                     <a href="{{ route('reports.transactions.pdf', request()->query()) }}"
                         class="btn btn-danger">
+                        <i class="bi bi-file-earmark-pdf"></i>
                         Download PDF
                     </a>
+
                     <a href="{{ route('reports.transactions.excel', request()->query()) }}"
                         class="btn btn-success">
+                        <i class="bi bi-file-earmark-excel"></i>
                         Download Excel
                     </a>
+
                 </div>
             </div>
 
@@ -100,7 +107,9 @@
                     <tbody>
                         @forelse ($transactions as $transaction)
                             <tr>
-                                <td>{{ $transactions->firstItem() + $loop->index }}</td>
+                                <td>
+                                    {{ $transactions->firstItem() + $loop->index }}
+                                </td>
 
                                 <td>
                                     {{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d/m/Y') }}
@@ -110,7 +119,9 @@
                                     {{ $transaction->business->name ?? '-' }}
                                 </td>
 
-                                <td>{{ $transaction->description }}</td>
+                                <td>
+                                    {{ $transaction->description }}
+                                </td>
 
                                 <td>
                                     @if ($transaction->type == 'income')
@@ -135,8 +146,9 @@
                 </table>
             </div>
 
+            {{-- Pagination --}}
             <div class="mt-3">
-                {{ $transactions->links() }}
+                {{ $transactions->withQueryString()->links() }}
             </div>
 
         </div>
