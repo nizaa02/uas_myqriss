@@ -103,6 +103,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan/riwayat-transaksi/excel', [ReportController::class, 'transactionExcel'])
         ->name('reports.transactions.excel');
     
+    Route::get('/laporan/riwayat-modal/excel', [ReportController::class, 'capitalExcel'])
+        ->name('reports.capitals.excel');
+    
     Route::get('/laporan/riwayat-modal', [ReportController::class, 'capitalHistory'])
         ->name('reports.capitals');
 
