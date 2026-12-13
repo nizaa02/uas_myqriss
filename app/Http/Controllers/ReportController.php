@@ -149,7 +149,7 @@ class ReportController extends Controller
             $query->whereDate('transaction_date', '>=', $request->start_date);
         }
         if ($request->filled('end_date')) {
-            $request->whereDate('transaction_date', '<=', $request->end_date);
+            $query->whereDate('transaction_date', '<=', $request->end_date);
         }
         if ($request->filled('business_id')) {
             $query->where('business_id', $request->business_id);
