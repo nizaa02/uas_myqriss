@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Transaction;
 use App\Models\Capital;
 use App\Models\Business;
+use App\Exports\TransactionExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
@@ -187,5 +189,24 @@ class ReportController extends Controller
             'capitals',
             'businesses'
         ));
+    }
+    public function transactionExcel(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'business_id' => 'nullable|exists:businesses,id',
+        ]);
+
+        return Excel::download(
+            new TransactionExport(
+                $request->only([
+                    'start_date',
+                    'end_date',
+                    'business_id'
+                ])
+            ),
+            'riwayat-transaksi-myqriss.xlsx'
+        );
     }
 }
