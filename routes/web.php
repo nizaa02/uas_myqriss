@@ -96,6 +96,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/laporan', [ReportController::class, 'index'])
         ->name('reports.index');
+    
+    Route::get('/laporan/riwayat-transaksi', [ReportController::class, 'transactionHistory'])
+        ->name('reports.transactions');
+    
+    Route::get('/laporan/riwayat-modal', [ReportController::class, 'capitalHistory'])
+        ->name('reports.capitals');
 
     Route::get('/laporan/pdf', [ReportPdfController::class, 'download'])
         ->name('reports.pdf');
