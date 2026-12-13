@@ -72,7 +72,10 @@
                 <h5 class="mb-0">Data Transaksi</h5>
 
                 <div class="d-flex gap-2">
-                    {{-- Tombol PDF dan Excel akan ditambahkan berikutnya --}}
+                    <a href="{{ route('reports.transactions.excel', request()->query()) }}"
+                        class="btn btn-success">
+                        <i class="bi bi-file-earmark-excel"></i> Download Excel
+                    </a>
                 </div>
             </div>
 
