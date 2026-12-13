@@ -74,7 +74,7 @@
                 <div class="d-flex gap-2">
                     <a href="{{ route('reports.transactions.excel', request()->query()) }}"
                         class="btn btn-success">
-                        <i class="bi bi-file-earmark-excel"></i> Download Excel
+                        Download Excel
                     </a>
                 </div>
             </div>
