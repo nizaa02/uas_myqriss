@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 @section('title', 'Laporan - Myqriss')
 @section('content')
@@ -21,18 +22,10 @@
         <div class="col-md-3">
             <label class="form-label">Periode Laporan</label>
             <select name="period" class="form-select" id="period">
-                <option value="daily" {{ $period == 'daily' ? 'selected' : '' }}>
-                    Harian
-                </option>
-                <option value="weekly" {{ $period == 'weekly' ? 'selected' : '' }}>
-                    Mingguan
-                </option>
-                <option value="monthly" {{ $period == 'monthly' ? 'selected' : '' }}>
-                    Bulanan
-                </option>
-                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>
-                    Rentang Tanggal
-                </option>
+                <option value="daily" {{ $period == 'daily' ? 'selected' : '' }}>Harian</option>
+                <option value="weekly" {{ $period == 'weekly' ? 'selected' : '' }}>Mingguan</option>
+                <option value="monthly" {{ $period == 'monthly' ? 'selected' : '' }}>Bulanan</option>
+                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>Rentang Tanggal</option>
             </select>
         </div>
 
@@ -106,6 +99,7 @@
     });
 </script>
 
+{{-- Ringkasan Keuangan --}}
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="card p-3">
@@ -139,7 +133,6 @@
 {{-- Grafik Laporan --}}
 <div class="row g-4 mt-2">
 
-    {{-- Grafik Batang --}}
     <div class="col-md-6">
         <div class="card p-3 h-100">
             <h5 class="mb-3">Pemasukan & Pengeluaran</h5>
@@ -147,7 +140,6 @@
         </div>
     </div>
 
-    {{-- Grafik Garis --}}
     <div class="col-md-6">
         <div class="card p-3 h-100">
             <h5 class="mb-3">Perkembangan Laba / Rugi</h5>
@@ -157,87 +149,36 @@
 
 </div>
 
-<div class="card p-3 mt-4">
-    <h5 class="mb-3">Riwayat Transaksi</h5>
+{{-- Tombol Riwayat --}}
+<div class="row g-3 mt-4">
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-2">Riwayat Transaksi</h5>
+            <p class="text-muted">
+                Lihat seluruh catatan pemasukan dan pengeluaran usaha.
+            </p>
 
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Tanggal</th>
-                    <th>Kode Transaksi</th>
-                    <th>Bisnis</th>
-                    <th>Keterangan</th>
-                    <th>Jenis</th>
-                    <th>Jumlah</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @forelse ($transactions as $transaction)
-                    <tr>
-                        <td>{{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d/m/Y') }}</td>
-                        <td>{{ $transaction->transaction_code }}</td>
-                        <td>{{ $transaction->business->name ?? '-' }}</td>
-                        <td>{{ $transaction->description }}</td>
-                        <td>
-                            @if ($transaction->type == 'income')
-                                <span class="badge bg-success">Pemasukan</span>
-                            @else
-                                <span class="badge bg-danger">Pengeluaran</span>
-                            @endif
-                        </td>
-                        <td>Rp{{ number_format($transaction->amount, 0, ',', '.') }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="text-center">
-                            Belum ada transaksi.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+            <a href="{{ route('reports.transactions') }}"
+                class="btn btn-outline-primary w-100 mt-auto">
+                <i class="bi bi-clock-history"></i>
+                Lihat Riwayat Transaksi
+            </a>
+        </div>
     </div>
-</div>
 
-<div class="card p-3 mt-4">
-    <h5 class="mb-3">Riwayat Modal</h5>
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-2">Riwayat Modal</h5>
+            <p class="text-muted">
+                Lihat seluruh catatan modal usaha.
+            </p>
 
-    <div class="table-responsive">
-        <table class="table table-hover align-middle">
-            <thead>
-                <tr>
-                    <th>Tanggal</th>
-                    <th>Bisnis</th>
-                    <th>Nama Modal</th>
-                    <th>Keterangan</th>
-                    <th>Jumlah</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                @forelse ($capitals as $capital)
-                    <tr>
-                        <td>
-                            {{ \Carbon\Carbon::parse($capital->capital_date)->format('d/m/Y') }}
-                        </td>
-                        <td>{{ $capital->business->name ?? '-' }}</td>
-                        <td>{{ $capital->capital_name }}</td>
-                        <td>{{ $capital->description ?? '-' }}</td>
-                        <td>
-                            Rp{{ number_format($capital->amount, 0, ',', '.') }}
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="5" class="text-center">
-                            Belum ada data modal.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
+            <a href="{{ route('reports.capitals') }}"
+                class="btn btn-outline-primary w-100 mt-auto">
+                <i class="bi bi-wallet2"></i>
+                Lihat Riwayat Modal
+            </a>
+        </div>
     </div>
 </div>
 
@@ -304,4 +245,5 @@
         }
     });
 </script>
+
 @endsection
