@@ -107,4 +107,35 @@ class ReportPdfController extends Controller
 
         return $pdf->download('riwayat-transaksi-myqriss.pdf');
     }
+    public function capitalHistory(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'nullable|date',
+            'end_date' => 'nullable|date|after_or_equal:start_date',
+            'business_id' => 'nullable|exists:businesses,id',
+        ]);
+
+        $query = Capital::with('business');
+
+        if ($request->filled('start_date')) {
+            $query->whereDate('capital_date', '>=', $request->start_date);
+        }
+
+        if ($request->filled('end_date')) {
+            $query->whereDate('capital_date', '<=', $request->end_date);
+        }
+
+        if ($request->filled('business_id')) {
+            $query->where('business_id', $request->business_id);
+        }
+
+        $capitals = $query->latest('capital_date')->get();
+
+        $pdf = Pdf::loadView(
+            'reports.capital-history-pdf',
+            compact('capitals')
+        )->setPaper('a4', 'landscape');
+
+        return $pdf->download('riwayat-modal-myqriss.pdf');
+    }
 }
