@@ -4,10 +4,13 @@
 
 <div class="container-fluid">
 
+    {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h4>Riwayat Modal</h4>
-            <p class="text-muted">Daftar seluruh penambahan modal usaha.</p>
+            <p class="text-muted">
+                Daftar seluruh penambahan modal usaha.
+            </p>
         </div>
 
         <a href="{{ route('reports.index') }}" class="btn btn-outline-primary">
@@ -68,19 +71,23 @@
     <div class="card border-0 shadow-sm">
         <div class="card-body">
 
-            <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <h5 class="mb-0">Data Riwayat Modal</h5>
 
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 flex-wrap">
 
                     <a href="{{ route('reports.capitals.pdf', request()->query()) }}"
                         class="btn btn-danger">
+                        <i class="bi bi-file-earmark-pdf"></i>
                         Download PDF
                     </a>
+
                     <a href="{{ route('reports.capitals.excel', request()->query()) }}"
                         class="btn btn-success">
+                        <i class="bi bi-file-earmark-excel"></i>
                         Download Excel
                     </a>
+
                 </div>
             </div>
 
@@ -99,7 +106,9 @@
                     <tbody>
                         @forelse ($capitals as $capital)
                             <tr>
-                                <td>{{ $capitals->firstItem() + $loop->index }}</td>
+                                <td>
+                                    {{ $capitals->firstItem() + $loop->index }}
+                                </td>
 
                                 <td>
                                     {{ \Carbon\Carbon::parse($capital->capital_date)->format('d/m/Y') }}
@@ -109,7 +118,9 @@
                                     {{ $capital->business->name ?? '-' }}
                                 </td>
 
-                                <td>{{ $capital->description }}</td>
+                                <td>
+                                    {{ $capital->description ?? '-' }}
+                                </td>
 
                                 <td>
                                     Rp{{ number_format($capital->amount, 0, ',', '.') }}
@@ -126,8 +137,9 @@
                 </table>
             </div>
 
+            {{-- Pagination --}}
             <div class="mt-3">
-                {{ $capitals->links() }}
+                {{ $capitals->withQueryString()->links() }}
             </div>
 
         </div>
