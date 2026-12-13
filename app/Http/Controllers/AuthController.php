@@ -22,6 +22,8 @@ class AuthController extends Controller
             'password' => 'required|min:8|confirmed',
         ]);
 
+        $validated['password'] = Hash::make($validated['password']);
+
         $user = User::create($validated);
 
         Auth::login($user);

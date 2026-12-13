@@ -94,18 +94,18 @@ class ReportController extends Controller
                 MONTH(transaction_date) as month,
                 YEAR(transaction_date) as year,
                 SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END) as income,
-                SUM(CASE WHEN type = 'expense' THEN amount ELS 0 END) as expense
+                SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END) as expense
             ")
             ->groupByRaw('YEAR(transaction_date), MONTH(transaction_date)')
             ->orderByRaw('YEAR(transaction_date), MONTH(transaction_date)')
             ->get();
         
         $chartLabels = $chartData->map(function ($item) {
-             return \Carbon\Carbon::create(
+            return \Carbon\Carbon::create(
                 $item->year,
                 $item->month,
                 1
-             )->translatedFormat('M Y');
+            )->translatedFormat('M Y');
         });
 
         $chartIncome = $chartData->pluck('income');
@@ -128,7 +128,7 @@ class ReportController extends Controller
             'businesses',
             'chartLabels',
             'chartIncome',
-            'charExpense',
+            'chartExpense',
             'chartProfitLoss'
         ));
     }
