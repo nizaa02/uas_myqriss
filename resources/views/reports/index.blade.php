@@ -82,6 +82,27 @@
     </div>
 </div>
 
+{{-- Grafik Laporan --}}
+<div class="row g-4 mt-2">
+
+    {{-- Grafik Batang --}}
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3">Pemasukan & Pengeluaran</h5>
+            <canvas id="incomeExpenseChart"></canvas>
+        </div>
+    </div>
+
+    {{-- Grafik Garis --}}
+    <div class="col-md-6">
+        <div class="card p-3 h-100">
+            <h5 class="mb-3">Perkembangan Laba / Rugi</h5>
+            <canvas id="profitLossChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
 <div class="card p-3 mt-4">
     <h5 class="mb-3">Riwayat Transaksi</h5>
 
@@ -165,4 +186,68 @@
         </table>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartLabels = @json($chartLabels);
+    const chartIncome = @json($chartIncome);
+    const chartExpense = @json($chartExpense);
+    const chartProfitLoss = @json($chartProfitLoss);
+
+    // Grafik Batang Pemasukan dan Pengeluaran
+    new Chart(document.getElementById('incomeExpenseChart'), {
+        type: 'bar',
+        data: {
+            labels: chartLabels,
+            datasets: [
+                {
+                    label: 'Pemasukan',
+                    data: chartIncome,
+                    backgroundColor: '#318BCB',
+                    borderRadius: 6
+                },
+                {
+                    label: 'Pengeluaran',
+                    data: chartExpense,
+                    backgroundColor: '#F28B82',
+                    borderRadius: 6
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Grafik Garis Laba dan Rugi
+    new Chart(document.getElementById('profitLossChart'), {
+        type: 'line',
+        data: {
+            labels: chartLabels,
+            datasets: [{
+                label: 'Laba / Rugi',
+                data: chartProfitLoss,
+                borderColor: '#318BCB',
+                backgroundColor: 'rgba(49, 139, 203, 0.15)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
 @endsection
