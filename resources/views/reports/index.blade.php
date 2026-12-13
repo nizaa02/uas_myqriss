@@ -19,14 +19,42 @@
     <div class="row g-3 align-items-end">
 
         <div class="col-md-3">
+            <label class="form-label">Periode Laporan</label>
+            <select name="period" class="form-select" id="period">
+                <option value="daily" {{ $period == 'daily' ? 'selected' : '' }}>
+                    Harian
+                </option>
+                <option value="weekly" {{ $period == 'weekly' ? 'selected' : '' }}>
+                    Mingguan
+                </option>
+                <option value="monthly" {{ $period == 'monthly' ? 'selected' : '' }}>
+                    Bulanan
+                </option>
+                <option value="custom" {{ $period == 'custom' ? 'selected' : '' }}>
+                    Rentang Tanggal
+                </option>
+            </select>
+        </div>
+
+        <div class="col-md-3" id="referenceDate">
+            <label class="form-label">Tanggal Acuan</label>
+            <input type="date"
+                name="reference_date"
+                class="form-control"
+                value="{{ $referenceDate->format('Y-m-d') }}">
+        </div>
+
+        <div class="col-md-3 custom-date">
             <label class="form-label">Dari Tanggal</label>
-            <input type="date" name="start_date" class="form-control"
+            <input type="date" name="start_date"
+                class="form-control"
                 value="{{ request('start_date') }}">
         </div>
 
-        <div class="col-md-3">
+        <div class="col-md-3 custom-date">
             <label class="form-label">Sampai Tanggal</label>
-            <input type="date" name="end_date" class="form-control"
+            <input type="date" name="end_date"
+                class="form-control"
                 value="{{ request('end_date') }}">
         </div>
 
@@ -44,13 +72,39 @@
         </div>
 
         <div class="col-md-3 d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Filter</button>
-            <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">
+            <button type="submit" class="btn btn-primary">
+                Filter
+            </button>
+
+            <a href="{{ route('reports.index') }}"
+                class="btn btn-outline-secondary">
                 Reset
             </a>
         </div>
+
     </div>
 </form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const period = document.getElementById('period');
+        const referenceDate = document.getElementById('referenceDate');
+        const customDates = document.querySelectorAll('.custom-date');
+
+        function updatePeriod() {
+            const isCustom = period.value === 'custom';
+
+            referenceDate.style.display = isCustom ? 'none' : 'block';
+
+            customDates.forEach(element => {
+                element.style.display = isCustom ? 'block' : 'none';
+            });
+        }
+
+        period.addEventListener('change', updatePeriod);
+        updatePeriod();
+    });
+</script>
 
 <div class="row g-3 mb-4">
     <div class="col-md-3">
