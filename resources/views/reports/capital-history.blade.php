@@ -72,6 +72,11 @@
                 <h5 class="mb-0">Data Riwayat Modal</h5>
 
                 <div class="d-flex gap-2">
+
+                    <a href="{{ route('reports.capitals.pdf', request()->query()) }}"
+                        class="btn btn-danger">
+                        Download PDF
+                    </a>
                     <a href="{{ route('reports.capitals.excel', request()->query()) }}"
                         class="btn btn-success">
                         Download Excel
