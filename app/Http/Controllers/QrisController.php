@@ -14,6 +14,20 @@ class QrisController extends Controller
     {
         $businesses = $request->user()
             ->businesses()
+            ->get();
+        
+        foreach ($businesses as $business) {
+            $business->qris()->firstOrCreate(
+                ['business_id' => $business->id],
+                [
+                    'qris_name' => 'QR Pembayaran ' . $business->name,
+                    'is_active' => true,
+                ]
+            );
+        }
+
+        $businesses = $request->user()
+            ->businesses()
             ->with('qris')
             ->get();
 
