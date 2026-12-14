@@ -42,6 +42,7 @@
                         <label class="form-label">Pilih Bisnis</label>
                         <select name="business_id" class="form-select">
                             <option value="">Semua Bisnis</option>
+
                             @foreach ($businesses as $business)
                                 <option value="{{ $business->id }}"
                                     {{ request('business_id') == $business->id ? 'selected' : '' }}>
@@ -146,10 +147,49 @@
                 </table>
             </div>
 
-            {{-- Pagination --}}
-            <div class="mt-3">
-                {{ $transactions->withQueryString()->links() }}
-            </div>
+            {{-- Informasi Jumlah Data --}}
+            @if ($transactions->total() > 0)
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3">
+
+                    <small class="text-muted">
+                        Menampilkan
+                        {{ $transactions->firstItem() }}–{{ $transactions->lastItem() }}
+                        dari {{ $transactions->total() }} transaksi
+                    </small>
+
+                    {{-- Pagination Bahasa Indonesia --}}
+                    <div class="d-flex align-items-center gap-2">
+
+                        @if ($transactions->onFirstPage())
+                            <span class="btn btn-outline-secondary btn-sm disabled">
+                                Sebelumnya
+                            </span>
+                        @else
+                            <a href="{{ $transactions->previousPageUrl() }}"
+                                class="btn btn-outline-primary btn-sm">
+                                Sebelumnya
+                            </a>
+                        @endif
+
+                        <span class="small text-muted">
+                            Halaman {{ $transactions->currentPage() }}
+                            dari {{ $transactions->lastPage() }}
+                        </span>
+
+                        @if ($transactions->hasMorePages())
+                            <a href="{{ $transactions->nextPageUrl() }}"
+                                class="btn btn-outline-primary btn-sm">
+                                Selanjutnya
+                            </a>
+                        @else
+                            <span class="btn btn-outline-secondary btn-sm disabled">
+                                Selanjutnya
+                            </span>
+                        @endif
+
+                    </div>
+                </div>
+            @endif
 
         </div>
     </div>

@@ -63,16 +63,6 @@
             cursor: pointer;
         }
 
-        .notice {
-            background: #D9EEFC;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: #263746;
-            margin-top: 20px;
-            line-height: 1.5;
-        }
-
         .success {
             background: #dcfce7;
             color: #166534;
@@ -91,12 +81,37 @@
     </div>
 
     @if (session('payment_success'))
+
         <div class="notice success">
-            <strong>Simulasi pembayaran berhasil!</strong>
+            <strong>Pembayaran berhasil!</strong>
             <p>Kode: {{ session('payment_success') }}</p>
             <p>Pemasukan berhasil dicatat pada sistem Myqriss.</p>
         </div>
+
+        <!-- Suara hanya dijalankan setelah pembayaran berhasil -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+
+                if (!('speechSynthesis' in window)) {
+                    return;
+                }
+
+                const speech = new SpeechSynthesisUtterance(
+                    'Pembayaran berhasil'
+                );
+
+                speech.lang = 'id-ID';
+                speech.rate = 0.9;
+                speech.pitch = 1;
+                speech.volume = 1;
+
+                window.speechSynthesis.speak(speech);
+
+            });
+        </script>
+
     @else
+
         @if ($errors->any())
             <div class="notice">
                 {{ $errors->first() }}
@@ -124,15 +139,9 @@
                 Buat Pembayaran
             </button>
         </form>
+
     @endif
 
-    <div class="notice">
-        <strong>Mode demonstrasi</strong>
-        <p>
-            Halaman ini menggunakan simulasi pembayaran.
-            Tidak ada uang sungguhan yang dipindahkan melalui QRIS.
-        </p>
-    </div>
 
 </div>
 
