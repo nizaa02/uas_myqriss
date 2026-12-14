@@ -122,6 +122,62 @@
     </div>
 </div>
 
+<div class="activity-card mt-4">
+    <h5>Pembayaran Masuk</h5>
+    <p class="text-muted">
+        Daftar pembayaran dari seluruh bisnis kamu.
+    </p>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Bisnis</th>
+                    <th>Kode Pembayaran</th>
+                    <th>Nominal</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @forelse($payments as $payment)
+                    <tr>
+                        <td>{{ $payment->business->name }}</td>
+
+                        <td>{{ $payment->payment_code }}</td>
+
+                        <td>
+                            Rp {{ number_format($payment->amount, 0, ',', '.') }}
+                        </td>
+
+                        <td>
+                            @if($payment->status === 'paid')
+                                <span class="badge bg-success">Berhasil</span>
+                            @elseif($payment->status === 'pending')
+                                <span class="badge bg-warning text-dark">Menunggu</span>
+                            @else
+                                <span class="badge bg-secondary">
+                                    {{ ucfirst($payment->status) }}
+                                </span>
+                            @endif
+                        </td>
+
+                        
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            Belum ada pembayaran masuk.
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    
+</div>
+
 <div id="qrisPreview" class="qris-fullscreen">
     <button type="button"
             class="qris-close"

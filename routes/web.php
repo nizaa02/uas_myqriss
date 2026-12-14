@@ -31,9 +31,6 @@ Route::post('/bayar/{token}', [PaymentController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('payment.store');
 
-Route::post('/bayar/konfirmasi/{payment_code}', [PaymentController::class, 'confirm'])
-    ->name('payment.confirm');
-
 Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])
@@ -142,7 +139,10 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 
     Route::get('/notifikasi/pembayaran', [PaymentController::class, 'notifications'])
-    ->name('payment.notifications');
+        ->name('payment.notifications');
+
+    Route::post('/pembayaran/simulasi/{payment_code}', [PaymentController::class, 'confirm'])
+        ->name('payment.simulate');
 
     
 });

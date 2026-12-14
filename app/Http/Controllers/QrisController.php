@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\BusinessQris;
+use App\Models\Payment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -16,7 +17,7 @@ class QrisController extends Controller
         $businesses = $request->user()
             ->businesses()
             ->get();
-        
+
         foreach ($businesses as $business) {
             $business->qris()->firstOrCreate(
                 ['business_id' => $business->id],
@@ -32,7 +33,18 @@ class QrisController extends Controller
             ->with('qris')
             ->get();
 
-        return view('qris.index', compact('businesses'));
+        $businessIds = $businesses->pluck('id');
+
+        $payments = Payment::with('business')
+            ->whereIn('business_id', $businessIds)
+            ->where('status', 'paid')
+            ->latest()
+            ->get();
+
+        return view('qris.index', compact(
+            'businesses',
+            'payments'
+        ));
     }
 
     public function store(Request $request)

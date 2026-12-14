@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -12,7 +13,7 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f4f6;
+            background: #EFF7FC;
             margin: 0;
             padding: 25px 15px;
         }
@@ -28,7 +29,7 @@
 
         h2 {
             text-align: center;
-            color: #16a34a;
+            color: #318BCB;
         }
 
         .business {
@@ -54,7 +55,7 @@
             width: 100%;
             padding: 14px;
             margin-top: 20px;
-            background: #16a34a;
+            background: #318BCB;
             color: white;
             border: none;
             border-radius: 8px;
@@ -63,63 +64,25 @@
         }
 
         .notice {
-            background: #fff7ed;
+            background: #D9EEFC;
             padding: 12px;
             border-radius: 8px;
             font-size: 13px;
-            color: #9a3412;
+            color: #263746;
             margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-@if (session('success'))
-    <div class="notice">
-        {{ session('success') }}
-    </div>
-@endif
 
-@if ($payment)
-    <div class="notice">
-        <strong>Detail Pembayaran</strong>
-
-        <p>
-            Kode:
-            <strong>{{ $payment->payment_code }}</strong>
-        </p>
-
-        <p>
-            Nominal:
-            <strong>
-                Rp {{ number_format($payment->amount, 0, ',', '.') }}
-            </strong>
-        </p>
-
-        <p>
-            Status:
-            <strong>{{ strtoupper($payment->status) }}</strong>
-        </p>
-
-        @if ($payment->status === 'pending')
-            <form action="{{ route('payment.confirm', $payment->payment_code) }}"
-                  method="POST">
-                @csrf
-
-                <button type="submit">
-                    Simulasikan Pembayaran Berhasil
-                </button>
-            </form>
-        @endif
-    </div>
-@endif
-
-@if ($errors->any())
-    <div class="notice">
-        {{ $errors->first() }}
-    </div>
-@endif
     <h2>Pembayaran QRISS</h2>
 
     <div class="business">
@@ -127,31 +90,48 @@
         <p>{{ $qris->business->address }}</p>
     </div>
 
-    
-    <form action="{{ route('payment.store', $qris->public_token) }}" method="POST">
-        @csrf
+    @if (session('payment_success'))
+        <div class="notice success">
+            <strong>Simulasi pembayaran berhasil!</strong>
+            <p>Kode: {{ session('payment_success') }}</p>
+            <p>Pemasukan berhasil dicatat pada sistem Myqriss.</p>
+        </div>
+    @else
+        @if ($errors->any())
+            <div class="notice">
+                {{ $errors->first() }}
+            </div>
+        @endif
 
-        <label for="amount">Masukkan nominal pembayaran (Rp)</label>
+        <form action="{{ route('payment.store', $qris->public_token) }}" method="POST">
+            @csrf
 
-        <input
-            type="number"
-            id="amount"
-            name="amount"
-            min="1000"
-            step="1000"
-            placeholder="Contoh: 25000"
-            required
-        >
+            <label for="amount">Masukkan nominal pembayaran (Rp)</label>
 
-        <button type="submit">
-            Buat Pembayaran
-        </button>
-    </form>
+            <input
+                type="number"
+                id="amount"
+                name="amount"
+                min="1000"
+                max="100000000"
+                step="1000"
+                value="{{ old('amount') }}"
+                placeholder="Contoh: 25000"
+                required
+            >
 
+            <button type="submit">
+                Buat Pembayaran
+            </button>
+        </form>
+    @endif
 
     <div class="notice">
-        <strong>Mode simulasi</strong><br>
-        Ini adalah demonstrasi pembayaran, bukan transaksi QRIS sungguhan.
+        <strong>Mode demonstrasi</strong>
+        <p>
+            Halaman ini menggunakan simulasi pembayaran.
+            Tidak ada uang sungguhan yang dipindahkan melalui QRIS.
+        </p>
     </div>
 
 </div>

@@ -36,33 +36,69 @@ class PaymentController extends Controller
             'amount' => 'required|integer|min:1000|max:100000000',
         ]);
 
-        $payment = Payment::create([
-            'business_id' => $qris->business_id,
-            'business_qris_id' => $qris->id,
-            'payment_code' => 'PAY-' . strtoupper(Str::random(12)),
-            'provider' => 'simulation',
-            'amount' => $validated['amount'],
-            'currency' => 'IDR',
-            'status' => 'pending',
-            'payment_method' => 'QRIS',
-            'expires_at' => now()->addMinutes(15),
-        ]);
+        $payment = DB::transaction(function () use ($qris, $validated) {
+
+            $payment = Payment::create([
+                'business_id' => $qris->business_id,
+                'business_qris_id' => $qris->id,
+                'payment_code' => 'PAY-' . strtoupper(Str::random(12)),
+                'provider' => 'simulation',
+                'amount' => $validated['amount'],
+                'currency' => 'IDR',
+                'status' => 'paid',
+                'payment_method' => 'QRIS',
+                'paid_at' => now(),
+                'expires_at' => now()->addMinutes(15),
+            ]);
+
+            Transaction::firstOrCreate(
+                [
+                    'transaction_code' => 'QRISS-' . $payment->payment_code,
+                ],
+                [
+                    'business_id' => $payment->business_id,
+                    'transaction_date' => now()->toDateString(),
+                    'description' => 'Pembayaran simulasi QRISS - ' . $payment->payment_code,
+                    'type' => 'income',
+                    'amount' => $payment->amount,
+                    'status' => 'success',
+                ]
+            );
+
+            return $payment;
+        });
 
         return redirect()
             ->route('payment.show', $token)
-            ->with('payment_code', $payment->payment_code);
+            ->with('payment_success', $payment->payment_code);
     }
 
-    public function confirm(string $payment_code)
+    public function confirm(Request $request, string $payment_code)
     {
-        $payment = DB::transaction(function () use ($payment_code) {
+        $payment = DB::transaction(function () use ($request, $payment_code) {
 
             $payment = Payment::where('payment_code', $payment_code)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($payment->provider !== 'simulation') {
-                abort(404);
+            // Pastikan pembayaran milik bisnis pengguna yang sedang login.
+            $isOwner = $request->user()
+                ->businesses()
+                ->where('id', $payment->business_id)
+                ->exists();
+
+            abort_unless($isOwner, 403);
+
+            // Fungsi ini hanya untuk pembayaran simulasi.
+            abort_unless($payment->provider === 'simulation', 404);
+
+            // Pembayaran yang sudah kedaluwarsa tidak bisa disimulasikan.
+            if (
+                $payment->status === 'pending' &&
+                $payment->expires_at &&
+                $payment->expires_at->isPast()
+            ) {
+                abort(410, 'Pembayaran sudah kedaluwarsa.');
             }
 
             if ($payment->status === 'pending') {
@@ -70,12 +106,13 @@ class PaymentController extends Controller
                     'status' => 'paid',
                     'paid_at' => now(),
                 ]);
+
+                $payment->refresh();
             }
 
-            if ($payment->status !== 'paid') {
-                abort(404);
-            }
+            abort_unless($payment->status === 'paid', 422);
 
+            // Catat pemasukan hanya satu kali.
             Transaction::firstOrCreate(
                 [
                     'transaction_code' => 'QRISS-' . $payment->payment_code,
@@ -94,8 +131,8 @@ class PaymentController extends Controller
         });
 
         return redirect()
-            ->route('payment.show', $payment->businessQris->public_token)
-            ->with('success', 'Pembayaran simulasi berhasil dan tercatat sebagai pemasukan!');
+            ->route('qris.index')
+            ->with('success', 'Pembayaran simulasi berhasil dan pemasukan telah dicatat.');
     }
 
     public function notifications(Request $request)
