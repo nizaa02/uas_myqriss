@@ -31,6 +31,9 @@ Route::post('/bayar/{token}', [PaymentController::class, 'store'])
     ->middleware('throttle:10,1')
     ->name('payment.store');
 
+Route::post('/bayar/konfirmasi/{payment_code}', [PaymentController::class, 'confirm'])
+    ->name('payment.confirm');
+
 Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])
