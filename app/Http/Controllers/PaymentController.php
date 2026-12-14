@@ -7,6 +7,7 @@ use App\Models\Business;
 use App\Models\BusinessQris;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class PaymentController extends Controller
 {
@@ -18,5 +19,32 @@ class PaymentController extends Controller
             ->firstOrFail();
 
         return view('payments.show', compact('qris'));
+    }
+
+    public function store(Request $request, string $token)
+    {
+        $qris = BusinessQris::where('public_token', $token)
+            ->where('is_active', true)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'amount' => 'required|integer|min:1000|max:100000000',
+        ]);
+
+        $payment = Payment::create([
+            'business_id' => $qris->business_id,
+            'business_qris_id' => $qris->id,
+            'payment_code' => 'PAY-' . strtoupper(Str::random(12)),
+            'provider' => 'simulation',
+            'amount' => $validated['amount'],
+            'currency' => 'IDR',
+            'status' => 'pending',
+            'payment_method' => 'QRIS',
+            'expires_at' => now()->addMinutes(15),
+        ]);
+
+        return redirect()
+            ->route('payment.show', $token)
+            ->with('payment_code', $payment->payment_code);
     }
 }
