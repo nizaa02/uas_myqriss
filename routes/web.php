@@ -27,6 +27,10 @@ Route::post('/login', [AuthController::class, 'login'])
 Route::get('/bayar/{token}', [PaymentController::class, 'show'])
     ->name('payment.show');
 
+Route::post('/bayar/{token}', [PaymentController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('payment.store');
+
 Route::middleware('auth')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])
