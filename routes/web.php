@@ -141,5 +141,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    Route::get('/notifikasi/pembayaran', [PaymentController::class, 'notifications'])
+    ->name('payment.notifications');
+
     
 });
