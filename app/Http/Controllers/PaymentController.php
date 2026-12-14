@@ -97,4 +97,36 @@ class PaymentController extends Controller
             ->route('payment.show', $payment->businessQris->public_token)
             ->with('success', 'Pembayaran simulasi berhasil dan tercatat sebagai pemasukan!');
     }
+
+    public function notifications(Request $request)
+    {
+        $validated = $request->validate([
+            'since' => 'required|date',
+        ]);
+
+        $businessIds = $request->user()
+            ->businesses()
+            ->select('id');
+
+        $payments = Payment::with('business')
+            ->whereIn('business_id', $businessIds)
+            ->where('status', 'paid')
+            ->where('paid_at', '>', $validated['since'])
+            ->orderBy('paid_at')
+            ->get()
+            ->map(function ($payment) {
+                return [
+                    'id' => $payment->id,
+                    'code' => $payment->payment_code,
+                    'business' => $payment->business->name,
+                    'amount' => (float) $payment->amount,
+                    'paid_at' => $payment->paid_at,
+                ];
+            });
+
+        return response()->json([
+            'payments' => $payments,
+            'checked_at' => now()->toIso8601String(),
+        ]);
+    }
 }
