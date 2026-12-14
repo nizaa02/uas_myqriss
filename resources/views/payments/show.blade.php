@@ -100,7 +100,8 @@
         <p>{{ $qris->business->address }}</p>
     </div>
 
-    <form action="{{ route('payment.store', $qris->public_token) }}" method="POST"></form>
+    
+    <form action="{{ route('payment.store', $qris->public_token) }}" method="POST">
         @csrf
 
         <label for="amount">Masukkan nominal pembayaran (Rp)</label>
@@ -116,9 +117,10 @@
         >
 
         <button type="submit">
-            Lanjutkan Pembayaran
+            Buat Pembayaran
         </button>
     </form>
+
 
     <div class="notice">
         <strong>Mode simulasi</strong><br>
