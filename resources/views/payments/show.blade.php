@@ -75,16 +75,37 @@
 <body>
 
 <div class="container">
-@if (session('payment_code'))
+@if ($payment)
     <div class="notice">
-        Pembayaran berhasil dibuat.
+        <strong>Detail Pembayaran</strong>
 
-        <br>
-        Kode pembayaran:
-        <strong>{{ session('payment_code') }}</strong>
+        <p>
+            Kode:
+            <strong>{{ $payment->payment_code }}</strong>
+        </p>
 
-        <br>
-        Status: MENUNGGU PEMBAYARAN
+        <p>
+            Nominal:
+            <strong>
+                Rp {{ number_format($payment->amount, 0, ',', '.') }}
+            </strong>
+        </p>
+
+        <p>
+            Status:
+            <strong>{{ strtoupper($payment->status) }}</strong>
+        </p>
+
+        @if ($payment->status === 'pending')
+            <form action="{{ route('payment.confirm', $payment->payment_code) }}"
+                  method="POST">
+                @csrf
+
+                <button type="submit">
+                    Simulasikan Pembayaran Berhasil
+                </button>
+            </form>
+        @endif
     </div>
 @endif
 
