@@ -18,7 +18,11 @@ class PaymentController extends Controller
             ->where('is_active', true)
             ->firstOrFail();
 
-        return view('payments.show', compact('qris'));
+        $payment = Payment::where('business_qris_id', $qris->id)
+            ->latest()
+            ->first();
+
+        return view('payments.show', compact('qris', 'payment'));
     }
 
     public function store(Request $request, string $token)
