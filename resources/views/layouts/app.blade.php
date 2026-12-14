@@ -82,7 +82,13 @@
             </button>
 
             <div id="paymentNotification"
-                style="display:none; margin: 15px; padding: 12px; background:#d1fae5; border-radius:8px;">
+                style="display:none;
+                margin:15px;
+                padding:15px;
+                background:#d1fae5;
+                color:#065f46;
+                border:1px solid #10b981;
+                border-radius:8px;">
             </div>
         </main>
     </div>
@@ -151,8 +157,12 @@
                     playNotificationSound();
 
                     notification.style.display = 'block';
-                    notification.textContent =
-                        `Pembayaran baru! ${payment.business}: Rp${payment.amount.toLocaleString('id-ID')}`;
+                    notification.innerHTML = `
+                        <strong>✓ Pembayaran Berhasil!</strong><br>
+                        Bisnis: ${payment.business}<br>
+                        Nominal: Rp${payment.amount.toLocaleString('id-ID')}<br>
+                        Kode: ${payment.code}
+                    `;
                 });
             })
             .catch(error => console.error(error));
