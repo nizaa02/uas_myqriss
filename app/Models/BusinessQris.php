@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Payment;
 class BusinessQris extends Model
 {
     protected $table = 'business_qris';
@@ -16,6 +17,7 @@ class BusinessQris extends Model
         'provider',
         'merchant_id',
         'is_active',
+        'public_token',
     ];
 
     protected $casts = [
