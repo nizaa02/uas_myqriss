@@ -10,6 +10,7 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReportPdfController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->name('register');
@@ -22,6 +23,9 @@ Route::get('/login', [AuthController::class, 'showLogin'])
 
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.store');
+
+Route::get('/bayar/{token}', [PaymentController::class, 'show'])
+    ->name('payment.show');
 
 Route::middleware('auth')->group(function () {
 
@@ -130,4 +134,5 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    
 });
