@@ -99,18 +99,16 @@
 
         <div class="line"></div>
 
-        <img
-            src="{{ $image }}"
-            class="qris-image"
-            alt="QRIS"
-        >
-
-        <div class="instruction">
-            Pindai QRIS di atas untuk melakukan pembayaran
+        <div class="qris-image">
+            {!! $qrCode !!}
         </div>
 
-        <div class="footer">
-            TERIMA KASIH TELAH BERBELANJA
+        <div class="instruction">
+            Pindai QR Code di atas untuk membuka halaman pembayaran.
+        </div>
+
+        <div style="font-size: 10px; margin-top: 10px;">
+            {{ $paymentUrl }}
         </div>
 
     </div>

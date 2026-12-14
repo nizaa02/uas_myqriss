@@ -133,10 +133,12 @@ class QrisController extends Controller
         $paymentUrl = route('payment.show', $qris->public_token);
 
         // Membuat QR Code dalam format SVG
-        $qrCode = QrCode::format('svg')
+        $qrSvg = QrCode::format('svg')
             ->size(300)
             ->margin(2)
             ->generate($paymentUrl);
+        
+        $qrCode = base64_encode($qrSvg);
 
         $pdf = Pdf::loadView('qris.print', compact(
             'qris',
