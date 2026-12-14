@@ -8,7 +8,7 @@
     <style>
         @page {
             size: A5 portrait;
-            margin: 15px;
+            margin: 10px;
         }
 
         body {
@@ -21,9 +21,10 @@
         .card {
             border: 4px solid #318BCB;
             border-radius: 15px;
-            padding: 25px;
+            padding: 20px;
             text-align: center;
-            min-height: 480px;
+            min-height: 185mm;
+            box-sizing: border-box;
         }
 
         .brand {
@@ -55,7 +56,8 @@
         .qris-image {
             width: 230px;
             height: 230px;
-            object-fit: contain;
+            display: block;
+            margin: 15px auto;
         }
 
         .instruction {
@@ -99,9 +101,11 @@
 
         <div class="line"></div>
 
-        <div class="qris-image">
-            {!! $qrCode !!}
-        </div>
+        <img
+            src="data:image/svg+xml;base64,{{ $qrCode }}"
+            class="qris-image"
+            alt="QR Code Pembayaran"
+        >
 
         <div class="instruction">
             Pindai QR Code di atas untuk membuka halaman pembayaran.

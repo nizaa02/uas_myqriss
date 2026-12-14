@@ -130,7 +130,8 @@ class QrisController extends Controller
         }
 
         // URL halaman pembayaran bisnis
-        $paymentUrl = route('payment.show', $qris->public_token);
+        $paymentUrl = rtrim(config('app.url'), '/') .
+            '/bayar/' . $qris->public_token;
 
         // Membuat QR Code dalam format SVG
         $qrSvg = QrCode::format('svg')
