@@ -75,7 +75,24 @@
 <body>
 
 <div class="container">
+@if (session('payment_code'))
+    <div class="notice">
+        Pembayaran berhasil dibuat.
 
+        <br>
+        Kode pembayaran:
+        <strong>{{ session('payment_code') }}</strong>
+
+        <br>
+        Status: MENUNGGU PEMBAYARAN
+    </div>
+@endif
+
+@if ($errors->any())
+    <div class="notice">
+        {{ $errors->first() }}
+    </div>
+@endif
     <h2>Pembayaran QRISS</h2>
 
     <div class="business">
@@ -83,7 +100,7 @@
         <p>{{ $qris->business->address }}</p>
     </div>
 
-    <form action="#" method="POST">
+    <form action="{{ route('payment.store', $qris->public_token) }}" method="POST"></form>
         @csrf
 
         <label for="amount">Masukkan nominal pembayaran (Rp)</label>
@@ -98,7 +115,7 @@
             required
         >
 
-        <button type="submit" disabled>
+        <button type="submit">
             Lanjutkan Pembayaran
         </button>
     </form>
