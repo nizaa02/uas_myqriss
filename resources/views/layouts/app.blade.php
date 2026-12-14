@@ -121,6 +121,11 @@
         });
 
         function playNotificationSound() {
+            if (!('speechSynthesis' in window)) return;
+
+            // Hentikan antrean ucapan sebelumnya agar tidak berulang
+            window.speechSynthesis.cancel();
+
             const speech = new SpeechSynthesisUtterance(
                 'Pembayaran berhasil'
             );
@@ -151,15 +156,13 @@
                     if (knownPayments.has(payment.id)) return;
 
                     knownPayments.add(payment.id);
+
+                    // Suara diputar satu kali untuk pembayaran baru
                     playNotificationSound();
 
                     notification.style.display = 'block';
-                    notification.innerHTML = `
-                        <strong>✓ Pembayaran Berhasil!</strong><br>
-                        Bisnis: ${payment.business}<br>
-                        Nominal: Rp${payment.amount.toLocaleString('id-ID')}<br>
-                        Kode: ${payment.code}
-                    `;
+                    notification.textContent =
+                        `Pembayaran berhasil! ${payment.business}: Rp${payment.amount.toLocaleString('id-ID')}`;
                 });
             })
             .catch(error => console.error(error));
