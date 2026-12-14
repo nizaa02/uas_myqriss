@@ -75,6 +75,12 @@
 <body>
 
 <div class="container">
+@if (session('success'))
+    <div class="notice">
+        {{ session('success') }}
+    </div>
+@endif
+
 @if ($payment)
     <div class="notice">
         <strong>Detail Pembayaran</strong>

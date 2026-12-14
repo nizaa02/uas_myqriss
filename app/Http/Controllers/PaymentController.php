@@ -51,4 +51,21 @@ class PaymentController extends Controller
             ->route('payment.show', $token)
             ->with('payment_code', $payment->payment_code);
     }
+
+    public function confirm(string $payment_code)
+    {
+        $payment = Payment::where('payment_code', $payment_code)
+            ->where('provider', 'simulation')
+            ->where('status', 'pending')
+            ->firstOrFail();
+
+        $payment->update([
+            'status' => 'paid',
+            'paid_at' => now(),
+        ]);
+
+        return redirect()
+            ->route('payment.show', $payment->businessQris->public_token)
+            ->with('success', 'Pembayaran simulasi berhasil!');
+    }
 }
