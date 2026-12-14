@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Validation\Rule;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class QrisController extends Controller
 {
@@ -121,25 +122,29 @@ class QrisController extends Controller
 
         $qris->load('business');
 
-        $imagePath = Storage::disk('public')
-            ->path($qris->qris_image);
-
-        if (!file_exists($imagePath)) {
-            return redirect()
-                ->route('qris.index')
-                ->with('error', 'File gambar QRIS tidak ditemukan!');
+        // Pastikan QRIS memiliki token
+        if (!$qris->public_token) {
+            $qris->update([
+                'public_token' => (string) \Illuminate\Support\Str::uuid(),
+            ]);
         }
 
-        $imageData = base64_encode(file_get_contents($imagePath));
-        $mimeType = mime_content_type($imagePath);
-        $image = 'data:' . $mimeType . ';base64,' . $imageData;
+        // URL halaman pembayaran bisnis
+        $paymentUrl = route('payment.show', $qris->public_token);
+
+        // Membuat QR Code dalam format SVG
+        $qrCode = QrCode::format('svg')
+            ->size(300)
+            ->margin(2)
+            ->generate($paymentUrl);
 
         $pdf = Pdf::loadView('qris.print', compact(
             'qris',
-            'image'
+            'qrCode',
+            'paymentUrl'
         ))->setPaper('a5', 'portrait');
 
-        $fileName = 'QRIS-' . $qris->business->name . '.pdf';
+        $fileName = 'QRISS-' . $qris->business->name . '.pdf';
 
         return $pdf->download($fileName);
     }
