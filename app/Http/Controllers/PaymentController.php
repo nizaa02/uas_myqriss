@@ -8,6 +8,7 @@ use App\Models\BusinessQris;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class PaymentController extends Controller
 {
@@ -54,18 +55,46 @@ class PaymentController extends Controller
 
     public function confirm(string $payment_code)
     {
-        $payment = Payment::where('payment_code', $payment_code)
-            ->where('provider', 'simulation')
-            ->where('status', 'pending')
-            ->firstOrFail();
+        $payment = DB::transaction(function () use ($payment_code) {
 
-        $payment->update([
-            'status' => 'paid',
-            'paid_at' => now(),
-        ]);
+            $payment = Payment::where('payment_code', $payment_code)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($payment->provider !== 'simulation') {
+                abort(404);
+            }
+
+            if ($payment->status === 'pending') {
+                $payment->update([
+                    'status' => 'paid',
+                    'paid_at' => now(),
+                ]);
+            }
+
+            if ($payment->status !== 'paid') {
+                abort(404);
+            }
+
+            Transaction::firstOrCreate(
+                [
+                    'transaction_code' => 'QRISS-' . $payment->payment_code,
+                ],
+                [
+                    'business_id' => $payment->business_id,
+                    'transaction_date' => $payment->paid_at->toDateString(),
+                    'description' => 'Pembayaran QRISS - ' . $payment->payment_code,
+                    'type' => 'income',
+                    'amount' => $payment->amount,
+                    'status' => 'success',
+                ]
+            );
+
+            return $payment;
+        });
 
         return redirect()
             ->route('payment.show', $payment->businessQris->public_token)
-            ->with('success', 'Pembayaran simulasi berhasil!');
+            ->with('success', 'Pembayaran simulasi berhasil dan tercatat sebagai pemasukan!');
     }
 }
