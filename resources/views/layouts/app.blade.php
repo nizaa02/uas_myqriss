@@ -75,7 +75,101 @@
         </aside>
         <main class="main-content">
             @yield('content')
+
+            <button id="enableNotificationSound" type="button"
+                style="margin: 15px; padding: 10px 16px; cursor: pointer;">
+                Aktifkan Suara Notifikasi
+            </button>
+
+            <div id="paymentNotification"
+                style="display:none;
+                margin:15px;
+                padding:15px;
+                background:#d1fae5;
+                color:#065f46;
+                border:1px solid #10b981;
+                border-radius:8px;">
+            </div>
         </main>
     </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const button = document.getElementById('enableNotificationSound');
+        const notification = document.getElementById('paymentNotification');
+
+        let audioContext = null;
+        let lastChecked = new Date().toISOString();
+        let knownPayments = new Set();
+
+        button.addEventListener('click', function () {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+            if (!AudioContextClass) {
+                alert('Browser tidak mendukung suara notifikasi.');
+                return;
+            }
+
+            audioContext = new AudioContextClass();
+
+            audioContext.resume().then(() => {
+                button.textContent = 'Suara Notifikasi Aktif';
+                button.disabled = true;
+
+                checkPayments();
+            });
+        });
+
+        function playNotificationSound() {
+            if (!audioContext) return;
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.frequency.value = 880;
+            gain.gain.value = 0.15;
+
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.25);
+        }
+
+        function checkPayments() {
+            fetch(`{{ route('payment.notifications') }}?since=${encodeURIComponent(lastChecked)}`, {
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Gagal memeriksa pembayaran');
+                return response.json();
+            })
+            .then(data => {
+                lastChecked = data.checked_at;
+
+                data.payments.forEach(payment => {
+                    if (knownPayments.has(payment.id)) return;
+
+                    knownPayments.add(payment.id);
+                    playNotificationSound();
+
+                    notification.style.display = 'block';
+                    notification.innerHTML = `
+                        <strong>✓ Pembayaran Berhasil!</strong><br>
+                        Bisnis: ${payment.business}<br>
+                        Nominal: Rp${payment.amount.toLocaleString('id-ID')}<br>
+                        Kode: ${payment.code}
+                    `;
+                });
+            })
+            .catch(error => console.error(error));
+        }
+
+        setInterval(checkPayments, 5000);
+    });
+    </script>
 </body>
 </html>
