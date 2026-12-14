@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\Payment;
+use Illuminate\Support\Str;
 class BusinessQris extends Model
 {
     protected $table = 'business_qris';
@@ -32,5 +33,14 @@ class BusinessQris extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function ($qris) {
+            if (empty($qris->public_token)) {
+                $qris->public_token = (string) Str::uuid();
+            }
+        });
     }
 }
