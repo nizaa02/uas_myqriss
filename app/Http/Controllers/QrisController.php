@@ -77,7 +77,11 @@ class QrisController extends Controller
             ]
         );
 
-        if ($oldQris && $oldQris->qris_image !== $path) {
+        if (
+            $oldQris &&
+            !empty($oldQris->qris_image) &&
+            $oldQris->qris_image !== $path
+        ) {
             Storage::disk('public')->delete($oldQris->qris_image);
         }
 
