@@ -1,4 +1,3 @@
-```blade
 @extends('layouts.app')
 @section('title', 'Kelola QRIS Bisnis - Myqriss')
 @section('content')
